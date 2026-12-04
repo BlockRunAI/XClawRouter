@@ -513,7 +513,7 @@ export const PARTNER_SERVICES: PartnerServiceDefinition[] = [
     shortDescription: "8 image models (DALL-E, Flux, Grok, ...)",
     description:
       "Generate an image from a text prompt. Models available: google/nano-banana (default), " +
-      "google/nano-banana-pro (up to 4K), openai/gpt-image-1, openai/dall-e-3, " +
+      "google/nano-banana-pro (up to 4K), openai/gpt-image-2, openai/dall-e-3, " +
       "black-forest/flux-1.1-pro, xai/grok-imagine-image, xai/grok-imagine-image-pro, " +
       "zai/cogview-4. Returns a local http://localhost:8402/images/<file>.png URL.",
     proxyPath: "/images/generations",
@@ -562,9 +562,9 @@ export const PARTNER_SERVICES: PartnerServiceDefinition[] = [
     name: "Image Edit / Inpainting",
     partner: "BlockRun",
     category: "Image & Video",
-    shortDescription: "Edit existing image (gpt-image-1)",
+    shortDescription: "Edit existing image (gpt-image-2)",
     description:
-      "Edit or re-style an existing image via openai/gpt-image-1. " +
+      "Edit or re-style an existing image via openai/gpt-image-2. " +
       "Supply `image` as a data URI, https URL, or local file path; optional `mask` for inpainting.",
     proxyPath: "/images/image2image",
     method: "POST",
@@ -589,14 +589,14 @@ export const PARTNER_SERVICES: PartnerServiceDefinition[] = [
       },
     ],
     pricing: {
-      perUnit: "$0.02–$0.04",
+      perUnit: "$0.06–$0.12",
       unit: "image",
-      minimum: "$0.02",
-      maximum: "$0.04 (1536x1024)",
+      minimum: "$0.06",
+      maximum: "$0.12 (1536x1024)",
     },
     example: {
       input: { prompt: "make the sky sunset orange", image: "~/Pictures/beach.png" },
-      description: "Edit a local image with gpt-image-1",
+      description: "Edit a local image with gpt-image-2",
     },
   },
   {

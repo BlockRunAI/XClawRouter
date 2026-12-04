@@ -152,6 +152,15 @@ describe("2026-10-20 live catalog sync", () => {
     expect(Object.values(MODEL_ALIASES)).not.toContain("openai/dall-e-3");
     expect(Object.values(MODEL_ALIASES)).not.toContain("black-forest/flux-1.1-pro");
   });
+
+  it("points gpt-image at gpt-image-2 and has no alias for retired gpt-image-1", () => {
+    // gpt-image-1 was retired by its provider on 2026-10-23 and the gateways
+    // refuse it with model_retired. An alias would swap in another model under
+    // the old name, so the id passes through as typed.
+    expect(resolveModelAlias("gpt-image")).toBe("openai/gpt-image-2");
+    expect(resolveModelAlias("gpt-image-1")).toBe("gpt-image-1");
+    expect(Object.values(MODEL_ALIASES)).not.toContain("openai/gpt-image-1");
+  });
 });
 
 describe("DeepSeek V4.1 Flash (2026-10-20)", () => {

@@ -1498,10 +1498,10 @@ const IMAGE_PRICING: Record<string, { default: number; sizes?: Record<string, nu
     default: 0.04,
     sizes: { "1024x1024": 0.04, "1792x1024": 0.08, "1024x1792": 0.08 },
   },
-  "openai/gpt-image-1": {
-    default: 0.02,
-    sizes: { "1024x1024": 0.02, "1536x1024": 0.04, "1024x1536": 0.04 },
-  },
+  // openai/gpt-image-1 is gone: its provider shut it down on 2026-10-23 and
+  // the gateways retire it (blockrun spec 2026-12-04-gpt-image-1-retire), so
+  // it is not offered, aliased or defaulted here. An explicit request for it
+  // is forwarded unchanged and the gateway answers 400 `model_retired`.
   // Prices mirrored from the gateway catalog (pricePerImage / per-size).
   "openai/gpt-image-2": {
     default: 0.06,
@@ -1538,6 +1538,15 @@ const IMAGE_PRICING: Record<string, { default: number; sizes?: Record<string, nu
     },
   },
 };
+
+/**
+ * The edit model `/v1/images/image2image` and `/img2img` use when the caller
+ * names none: the cheapest edit model that also takes a `mask`, so
+ * inpainting requests keep working. It was gpt-image-1 until that model was
+ * retired (its provider shut it down on 2026-10-23; the gateways refuse it
+ * with `model_retired`), after which every unpinned edit would have failed.
+ */
+export const DEFAULT_IMAGE_EDIT_MODEL = "openai/gpt-image-2";
 
 // Video pricing (must match server's VIDEO_MODELS in blockrun/src/lib/models.ts)
 const VIDEO_PRICING: Record<string, { pricePerSecond: number; defaultDurationSeconds: number }> = {
@@ -2361,7 +2370,7 @@ export async function startProxy(options: ProxyOptions): Promise<ProxyHandle> {
         // Resolve image/mask fields: file paths and URLs → data URIs
         let reqBody: string;
         // eslint-disable-next-line no-useless-assignment -- reassigned in try, used after catch
-        let img2imgModel = "openai/gpt-image-1";
+        let img2imgModel = DEFAULT_IMAGE_EDIT_MODEL;
         // eslint-disable-next-line no-useless-assignment -- reassigned in try, used after catch
         let img2imgCost = 0;
         try {
@@ -2394,7 +2403,7 @@ export async function startProxy(options: ProxyOptions): Promise<ProxyHandle> {
             }
           }
           // Default model if not specified
-          if (!parsed.model) parsed.model = "openai/gpt-image-1";
+          if (!parsed.model) parsed.model = DEFAULT_IMAGE_EDIT_MODEL;
           img2imgModel = parsed.model;
           img2imgCost = estimateImageCost(img2imgModel, parsed.size, parsed.n || 1);
           reqBody = JSON.stringify(parsed);
@@ -3498,8 +3507,12 @@ async function proxyRequest(
             "dall-e-3": "openai/gpt-image-2",
             dalle3: "openai/gpt-image-2",
             dalle: "openai/gpt-image-2",
-            "gpt-image": "openai/gpt-image-1",
-            "gpt-image-1": "openai/gpt-image-1",
+            // `gpt-image` follows the current OpenAI model. No `gpt-image-1`
+            // shorthand: that model is retired, and an alias would either swap
+            // the model silently or send a guaranteed 400. `--model
+            // gpt-image-1` is forwarded as typed, so the gateway's
+            // `model_retired` answer reaches the caller.
+            "gpt-image": "openai/gpt-image-2",
             "gpt-image-2": "openai/gpt-image-2",
             banana: "google/nano-banana",
             "nano-banana": "google/nano-banana",
@@ -3539,7 +3552,7 @@ async function proxyRequest(
             "  nano-banana       Google Gemini Flash — $0.05/image",
             "  banana-pro        Google Gemini Pro — $0.10/image (up to 4K)",
             "  dall-e-3          OpenAI DALL-E 3 — $0.04/image",
-            "  gpt-image         OpenAI GPT Image 1 — $0.02/image",
+            "  gpt-image-2       OpenAI GPT Image 2 — $0.06/image (alias: gpt-image)",
             "  flux              Black Forest Flux 1.1 Pro — $0.04/image",
             "",
             "Examples:",
@@ -3719,7 +3732,7 @@ async function proxyRequest(
       if (lastContent.startsWith("/img2img")) {
         const imgArgs = lastContent.slice("/img2img".length).trim();
 
-        let img2imgModel = "openai/gpt-image-1";
+        let img2imgModel = DEFAULT_IMAGE_EDIT_MODEL;
         let img2imgSize = "1024x1024";
         let imagePath: string | null = null;
         let maskPath: string | null = null;
@@ -3747,8 +3760,8 @@ async function proxyRequest(
         if (img2imgModelMatch) {
           const raw = img2imgModelMatch[1];
           const IMG2IMG_ALIASES: Record<string, string> = {
-            "gpt-image": "openai/gpt-image-1",
-            "gpt-image-1": "openai/gpt-image-1",
+            "gpt-image": "openai/gpt-image-2",
+            "gpt-image-2": "openai/gpt-image-2",
           };
           img2imgModel = IMG2IMG_ALIASES[raw] ?? raw;
           img2imgPrompt = img2imgPrompt.replace(/--model\s+\S+/, "").trim();
@@ -3760,11 +3773,11 @@ async function proxyRequest(
           "Options:",
           "  --image <path>   Source image path (required)",
           "  --mask <path>    Mask image path (optional, white = area to edit)",
-          "  --model <model>  Model (default: gpt-image-1)",
+          `  --model <model>  Model (default: ${DEFAULT_IMAGE_EDIT_MODEL.replace(/^openai\//, "")})`,
           "  --size <WxH>     Output size (default: 1024x1024)",
           "",
           "Models:",
-          "  gpt-image-1      OpenAI GPT Image 1 — $0.02/image",
+          "  gpt-image-2      OpenAI GPT Image 2 — $0.06/image",
           "",
           "Examples:",
           "  /img2img --image ~/photo.png change background to starry sky",

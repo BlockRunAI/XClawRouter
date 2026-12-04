@@ -4,6 +4,17 @@ All notable changes to XClawRouter.
 
 ---
 
+## v0.12.195 — December 4, 2026
+
+GPT Image 1 is retired. Its provider shut it down on 2026-10-23, and the
+BlockRun gateways now refuse it with 400 `model_retired` before payment.
+
+- **Image edits default to `openai/gpt-image-2`.** `/v1/images/image2image`, the `image_edit` tool and `/img2img` sent `openai/gpt-image-1` whenever the caller named no model, so every unpinned edit would have started failing. gpt-image-2 is the cheapest edit model that also takes a `mask`, so inpainting keeps working.
+- **`gpt-image` means `openai/gpt-image-2`** in `/imagegen`, `/img2img` and model-alias resolution.
+- **GPT Image 1 removed** from the OpenClaw image picker, the image price table, the tool descriptions and the docs. The `gpt-image-1` shorthand is removed rather than redirected: swapping in another model under the old name would bill for a model the caller did not ask for. A request that still names it goes to the gateway as typed and gets `model_retired` back, with nothing charged.
+
+---
+
 ## v0.12.194 — October 22, 2026
 
 Security release. Also ships the catalog changes merged since v0.12.193
