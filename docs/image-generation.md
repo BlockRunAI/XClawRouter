@@ -51,15 +51,17 @@ The returned URL is a publicly hosted image, ready to use in Telegram, Discord, 
 
 ## Models & Pricing
 
-| Model ID                    | Shorthand     | Price       | Max Size  | Provider            |
-| --------------------------- | ------------- | ----------- | --------- | ------------------- |
-| `google/nano-banana`        | `nano-banana` | $0.05/image | 1024×1024 | Google Gemini Flash |
-| `google/nano-banana-pro`    | `banana-pro`  | $0.10/image | 4096×4096 | Google Gemini Pro   |
-| `openai/dall-e-3`           | `dall-e-3`    | $0.04/image | 1792×1024 | OpenAI DALL-E 3     |
-| `openai/gpt-image-1`        | `gpt-image`   | $0.02/image | 1536×1024 | OpenAI GPT Image    |
-| `black-forest/flux-1.1-pro` | `flux`        | $0.04/image | 1024×1024 | Black Forest Labs   |
+| Model ID                    | Shorthand     | Price             | Max Size  | Provider            |
+| --------------------------- | ------------- | ----------------- | --------- | ------------------- |
+| `google/nano-banana`        | `nano-banana` | $0.05/image       | 1024×1024 | Google Gemini Flash |
+| `google/nano-banana-pro`    | `banana-pro`  | $0.10/image       | 4096×4096 | Google Gemini Pro   |
+| `openai/dall-e-3`           | `dall-e-3`    | $0.04/image       | 1792×1024 | OpenAI DALL-E 3     |
+| `openai/gpt-image-2`        | `gpt-image`   | $0.06–$0.12/image | 1536×1024 | OpenAI GPT Image 2  |
+| `black-forest/flux-1.1-pro` | `flux`        | $0.04/image       | 1024×1024 | Black Forest Labs   |
 
 Default model: `google/nano-banana`.
+
+> `openai/gpt-image-1` was retired by its provider on 2026-10-23 and BlockRun no longer serves it: the `gpt-image` shorthand now means `openai/gpt-image-2`, and a request that names `gpt-image-1` is refused by the gateway with `model_retired` before payment.
 
 ---
 
@@ -98,7 +100,7 @@ Edit an existing image using AI. Route via XClawRouter proxy (`http://localhost:
 
 | Field    | Type     | Required | Description                                                 |
 | -------- | -------- | -------- | ----------------------------------------------------------- |
-| `model`  | `string` | No       | Model ID (default: `openai/gpt-image-1`)                    |
+| `model`  | `string` | No       | Model ID (default: `openai/gpt-image-2`)                    |
 | `prompt` | `string` | Yes      | Text description of the edit to apply                       |
 | `image`  | `string` | Yes      | Source image — see **Image input formats** below            |
 | `mask`   | `string` | No       | Mask image (white = area to edit) — same formats as `image` |
@@ -280,7 +282,7 @@ curl -X POST http://localhost:8402/v1/images/image2image \
 curl -X POST http://localhost:8402/v1/images/image2image \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "openai/gpt-image-1",
+    "model": "openai/gpt-image-2",
     "prompt": "add a crown",
     "image": "data:image/png;base64,iVBOR...",
     "size": "1536x1024"
@@ -356,7 +358,7 @@ When using XClawRouter with OpenClaw, generate and edit images directly from any
 | --------- | ------------- | ------------------------------------- |
 | `--image` | _(required)_  | Local image file path (supports `~/`) |
 | `--mask`  | _(none)_      | Mask image (white = area to edit)     |
-| `--model` | `gpt-image-1` | Model to use                          |
+| `--model` | `gpt-image-2` | Model to use                          |
 | `--size`  | `1024x1024`   | Output size                           |
 
 ### Model shorthands
@@ -366,7 +368,7 @@ When using XClawRouter with OpenClaw, generate and edit images directly from any
 | `nano-banana` | `google/nano-banana`        |
 | `banana-pro`  | `google/nano-banana-pro`    |
 | `dall-e-3`    | `openai/dall-e-3`           |
-| `gpt-image`   | `openai/gpt-image-1`        |
+| `gpt-image`   | `openai/gpt-image-2`        |
 | `flux`        | `black-forest/flux-1.1-pro` |
 
 ---
@@ -375,6 +377,6 @@ When using XClawRouter with OpenClaw, generate and edit images directly from any
 
 - **Local image caching** — All images (generated and edited) are cached locally at `~/.openclaw/blockrun/images/` and served via `http://localhost:8402/images/`. Both base64 data URIs and HTTP URLs from upstream are downloaded and replaced with localhost URLs.
 - **Payment** — Each image costs the listed price in USDC, deducted from your wallet via x402. Make sure your wallet is funded before generating or editing.
-- **No DALL-E content policy bypass** — DALL-E 3 and GPT Image 1 still apply OpenAI's content policy. Use `flux` or `nano-banana` for more flexibility with generation.
+- **No DALL-E content policy bypass** — DALL-E 3 and GPT Image 2 still apply OpenAI's content policy. Use `flux` or `nano-banana` for more flexibility with generation.
 - **Size limits** — Requesting a size larger than the model's max will return an error. Check the table above before setting `--size`.
-- **Image editing** — The `/v1/images/image2image` endpoint currently supports `openai/gpt-image-1` (default). The `image` and `mask` fields accept local file paths (`~/photo.png`, `/abs/path.png`), HTTP/HTTPS URLs, or base64 data URIs. XClawRouter handles file reading and URL downloading automatically. Supported formats: PNG, JPG/JPEG, WebP.
+- **Image editing** — The `/v1/images/image2image` endpoint defaults to `openai/gpt-image-2`; `mask` works with the OpenAI models only. The `image` and `mask` fields accept local file paths (`~/photo.png`, `/abs/path.png`), HTTP/HTTPS URLs, or base64 data URIs. XClawRouter handles file reading and URL downloading automatically. Supported formats: PNG, JPG/JPEG, WebP.
