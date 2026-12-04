@@ -241,7 +241,6 @@ Live per-model prices: [blockrun.ai/pricing](https://blockrun.ai/pricing) (agent
 | `nano-banana`                   | Google Gemini Flash           | 1024x1024 |
 | `banana-pro`                    | Google Gemini Pro             | 4096x4096 |
 | `banana-2`                      | Google Nano Banana 2          | 1024x1024 |
-| `gpt-image`                     | OpenAI GPT Image 1            | 1536x1024 |
 | `gpt-image-2`                   | OpenAI GPT Image 2            | 1536x1024 |
 | `openai/gpt-image-2.5-flare`    | OpenAI GPT Image 2.5 Flare    | 1536x1024 |
 | `openai/gpt-image-2.5-sunburst` | OpenAI GPT Image 2.5 Sunburst | 1536x1024 |
@@ -250,6 +249,8 @@ Live per-model prices: [blockrun.ai/pricing](https://blockrun.ai/pricing) (agent
 | `grok-imagine-2`                | xAI Grok Imagine 2.0          | 1024x1024 |
 | `xai/grok-imagine-image-pro`    | xAI Grok Imagine Pro          | 1024x1024 |
 | `zai/cogview-4`                 | Zhipu CogView-4               | 1440x1440 |
+
+`gpt-image` is shorthand for `gpt-image-2`. GPT Image 1 is retired: a request that names it is refused before payment.
 
 ## Video Generation
 
@@ -297,7 +298,7 @@ Edit existing images with `/img2img`:
 | ----------------- | -------- | ------------------------------------- |
 | `--image <path>`  | Yes      | Local image file path (supports `~/`) |
 | `--mask <path>`   | No       | Mask image (white = area to edit)     |
-| `--model <model>` | No       | Model to use (default: `gpt-image-1`) |
+| `--model <model>` | No       | Model to use (default: `gpt-image-2`) |
 | `--size <WxH>`    | No       | Output size (default: `1024x1024`)    |
 
 **API endpoint:** `POST http://localhost:8402/v1/images/image2image` — see [full docs](docs/image-generation.md#post-v1imagesimage2image).

@@ -61,7 +61,7 @@ Display inline: `![generated image](http://localhost:8402/images/abc123.png)`
 | `nano-banana`      | `google/nano-banana`         | 1024×1024, 1216×832, 1024×1792  | Default — fast, cheap, good quality |
 | `banana-pro`       | `google/nano-banana-pro`     | up to 4096×4096                 | High-res, large format              |
 | `dalle`            | `openai/dall-e-3`            | 1024×1024, 1792×1024, 1024×1792 | Photorealistic, complex scenes      |
-| `gpt-image`        | `openai/gpt-image-1`         | 1024×1024, 1536×1024, 1024×1536 | Budget option; supports editing     |
+| `gpt-image-2`      | `openai/gpt-image-2`         | 1024×1024, 1536×1024, 1024×1536 | Default edit model; takes a `mask`  |
 | `flux`             | `black-forest/flux-1.1-pro`  | 1024×1024, 1216×832, 832×1216   | Artistic styles, fewer restrictions |
 | `grok-imagine`     | `xai/grok-imagine-image`     | 1024×1024                       | xAI Grok image style                |
 | `grok-imagine-pro` | `xai/grok-imagine-image-pro` | 1024×1024                       | Grok high-quality                   |
@@ -75,7 +75,7 @@ Display inline: `![generated image](http://localhost:8402/images/abc123.png)`
 - "high res" / "large" → `banana-pro`
 - "photorealistic" / "dall-e" → `dalle`
 - "budget" / "cheap" → `cogview`
-- "editable" / "inpainting" → `gpt-image` (only edit-capable model)
+- "editable" / "inpainting" → `gpt-image-2` (the default edit model)
 - "artistic" / flexible content → `flux`
 - "grok style" → `grok-imagine` or `grok-imagine-pro`
 
@@ -94,7 +94,7 @@ POST to `http://localhost:8402/v1/images/image2image`:
 
 ```json
 {
-  "model": "openai/gpt-image-1",
+  "model": "openai/gpt-image-2",
   "prompt": "make the background a snowy mountain landscape",
   "image": "https://example.com/photo.jpg",
   "size": "1024x1024",
@@ -115,7 +115,7 @@ Response is identical to generation:
 }
 ```
 
-**Supported models for editing:** `openai/gpt-image-1` only
+**Supported models for editing:** `openai/gpt-image-2` (default), `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-sunburst`, and the Nano Banana models. `mask` works with the OpenAI models only.
 
 ---
 
@@ -128,7 +128,7 @@ Response is identical to generation:
 → POST to `/v1/images/generations`, model `banana-pro`, size `1024x1792`.
 
 **User:** Edit this photo to add a sunset background: https://example.com/portrait.jpg
-→ POST to `/v1/images/image2image`, model `gpt-image`, image = the URL, prompt = "add a warm sunset background".
+→ POST to `/v1/images/image2image`, model `gpt-image-2`, image = the URL, prompt = "add a warm sunset background".
 
 **User:** Change the background in my image to a beach (attaches local file)
 → POST to `/v1/images/image2image`, image = the local file path, prompt describes the change.
@@ -141,4 +141,5 @@ Response is identical to generation:
 - If the call fails with a payment error, tell the user to fund their wallet at [blockrun.ai](https://blockrun.ai)
 - Google models may return base64 internally — XClawRouter uploads automatically and returns a hosted URL
 - DALL-E 3 enforces OpenAI content policy; use `flux` or `nano-banana` for more flexibility
-- Image editing is only available with `gpt-image-1`; generation supports all 5 models
+- Image editing defaults to `gpt-image-2`; generation supports every model above
+- `openai/gpt-image-1` is retired: the gateway refuses it with `model_retired` before payment, so nothing is charged. Use `gpt-image-2` instead.

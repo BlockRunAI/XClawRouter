@@ -229,7 +229,7 @@ export const MODEL_ALIASES: Record<string, string> = {
   // the flux aliases are gone rather than pointing at a guaranteed 400.
   dalle: "openai/gpt-image-2",
   "dall-e": "openai/gpt-image-2",
-  "gpt-image": "openai/gpt-image-1",
+  "gpt-image": "openai/gpt-image-2",
   "gpt-image-2": "openai/gpt-image-2",
   "nano-banana": "google/nano-banana",
   banana: "google/nano-banana",
