@@ -671,13 +671,13 @@ async function main() {
   // Test 18: Image generation — POST /v1/images/generations
   allPassed =
     (await runPaidTest(
-      "Image generation (openai/gpt-image-1)",
+      "Image generation (openai/gpt-image-2)",
       async (p) => {
         const res = await fetch(`${p.baseUrl}/v1/images/generations`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            model: "openai/gpt-image-1",
+            model: "openai/gpt-image-2",
             prompt: "A simple red circle on a white background",
             size: "1024x1024",
             n: 1,
