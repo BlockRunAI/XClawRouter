@@ -213,12 +213,12 @@ Choose your routing strategy with `/model <profile>`:
 Request → Weighted Scorer (15 dimensions) → Tier → Best Model → Response
 ```
 
-| Tier      | ECO Model                              | AUTO Model        | PREMIUM Model     |
-| --------- | -------------------------------------- | ----------------- | ----------------- |
-| SIMPLE    | free/nemotron-3.5-lightning (**FREE**) | gemini-2.5-flash  | kimi-k3           |
-| MEDIUM    | gemini-3.1-flash-lite                  | kimi-k3           | gpt-5.3-codex     |
-| COMPLEX   | gemini-3.1-flash-lite                  | gemini-3.1-pro    | claude-opus-4.8   |
-| REASONING | deepseek-reasoner                      | deepseek-reasoner | claude-sonnet-4.6 |
+| Tier      | ECO Model                              | AUTO Model            | PREMIUM Model     |
+| --------- | -------------------------------------- | --------------------- | ----------------- |
+| SIMPLE    | free/nemotron-3.5-lightning (**FREE**) | gemini-3.5-flash-lite | kimi-k3           |
+| MEDIUM    | gemini-3.1-flash-lite                  | kimi-k3               | gpt-5.3-codex     |
+| COMPLEX   | gemini-3.1-flash-lite                  | gemini-3.1-pro        | claude-opus-4.8   |
+| REASONING | deepseek-reasoner                      | deepseek-reasoner     | claude-sonnet-4.6 |
 
 **Blended average: $2.05/M** vs $25/M for Claude Opus = **<!-- br:savings.autoVsBaselinePct -->84<!-- /br:savings.autoVsBaselinePct -->% savings**
 
@@ -337,11 +337,9 @@ Live per-model prices: [blockrun.ai/pricing](https://blockrun.ai/pricing) (agent
 | zai/glm-5-turbo                             | 200K    | tools                                        |
 | minimax/minimax-m3                          | 1M      | reasoning, agentic, tools                    |
 | minimax/minimax-m2.7                        | 205K    | reasoning, agentic, tools                    |
-| google/gemini-2.5-flash                     | 1M      | vision, tools                                |
 | openai/gpt-4.1-mini                         | 128K    | tools                                        |
 | google/gemini-3.5-flash                     | 1M      | reasoning, vision, tools (thinking built-in) |
 | google/gemini-3-flash-preview               | 1M      | vision                                       |
-| xiaomi/mimo-v2.5                            | 1M      | reasoning, vision, tools                     |
 | qwen/qwen3.8-flash                          | 1M      | reasoning, vision, tools                     |
 | zai/glm-5.3-flash                           | 1M      | reasoning, vision, tools                     |
 | openai/gpt-5.6-luna                         | 1M      | vision, agentic, tools                       |
@@ -350,7 +348,6 @@ Live per-model prices: [blockrun.ai/pricing](https://blockrun.ai/pricing) (agent
 | qwen/qwen3.7-plus                           | 1M      | reasoning, agentic, tools                    |
 | poolside/laguna-s-2.1                       | 1M      | coding (paid sibling of laguna-xs)           |
 | openai/gpt-6-luna                           | 1M      | reasoning, vision, agentic, tools            |
-| xiaomi/mimo-v2.5-pro                        | 1M      | reasoning, tools                             |
 | deepseek/deepseek-v4-flash-vision-exp       | 1M      | reasoning, vision, tools                     |
 
 ### Mid-Range Models
@@ -418,7 +415,7 @@ Live per-model prices: [blockrun.ai/pricing](https://blockrun.ai/pricing) (agent
 | openai/gpt-5.5-pro          | 1M      | reasoning, vision, tools          |
 
 > **Free tier:** <!-- br:models.free -->8<!-- /br:models.free --> models cost nothing — `/model free` points to nemotron-3.5-lightning, or pick any free model directly (e.g., `/model nemotron-omni` for vision, `/model north-mini-code` for coding, `/model nemotron-3-ultra-550b` for reasoning + 1M context).
-> **Best value:** `xiaomi/mimo-v2.5`, `qwen/qwen3.8-flash` and `zai/glm-5.3-flash` deliver strong results at ~$0.0003/request.
+> **Best value:** `deepseek/deepseek-v4.1-flash`, `qwen/qwen3.8-flash` and `zai/glm-5.3-flash` deliver strong results at ~$0.0003/request.
 
 ---
 
