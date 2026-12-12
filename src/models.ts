@@ -1380,6 +1380,24 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     toolCalling: true,
   },
   {
+    // GPT-6.3 Astra (blockrun 2026-12-11): OpenAI's newest flagship, live on
+    // blockrun.ai and sol.blockrun.ai. $8/$40, cached input $0.40, cache write
+    // $10; above 272K input BlockRun bills the whole request at $16/$60. The
+    // gateway handles the request contract (GPT-6.2 Astra's): tool calls go
+    // through /v1/responses upstream, and Flex (service_tier) is refused.
+    id: "openai/gpt-6.3-astra",
+    name: "GPT-6.3 Astra",
+    version: "6.3",
+    inputPrice: 8.0,
+    outputPrice: 40.0,
+    contextWindow: 1050000,
+    maxOutput: 128000,
+    reasoning: true,
+    vision: true,
+    agentic: true,
+    toolCalling: true,
+  },
+  {
     // GPT-6 flagship. Above 272K input BlockRun bills $20/$75; Flex (service_tier) is half price.
     id: "openai/gpt-6-astra",
     name: "GPT-6 Astra",

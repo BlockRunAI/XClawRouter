@@ -413,6 +413,7 @@ Live per-model prices: [blockrun.ai/pricing](https://blockrun.ai/pricing) (agent
 | openai/gpt-5.6-sol-pro      | 1M      | reasoning, vision, agentic, tools |
 | anthropic/claude-fable-5    | 1M      | reasoning, vision, agentic, tools |
 | anthropic/claude-fable-5.1  | 1M      | reasoning, vision, agentic, tools |
+| openai/gpt-6.3-astra        | 1M      | reasoning, vision, agentic, tools |
 | openai/gpt-6-astra          | 1M      | reasoning, vision, agentic, tools |
 | openai/gpt-5.5-pro          | 1M      | reasoning, vision, tools          |
 

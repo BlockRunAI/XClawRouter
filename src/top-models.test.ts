@@ -91,6 +91,7 @@ describe("TOP_MODELS", () => {
       "anthropic/claude-fable-5.1",
       "anthropic/claude-sonnet-5.5",
       "openai/gpt-5.6-terra",
+      "openai/gpt-6.3-astra",
       "openai/gpt-6-astra",
       "openai/gpt-6-sol",
       "openai/gpt-6-luna",
