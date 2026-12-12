@@ -4,7 +4,27 @@ All notable changes to XClawRouter.
 
 ---
 
+## v0.12.195 — December 12, 2026
+
+v0.12.194 was written up in the CHANGELOG but never tagged or published to
+npm, so its security fix ships here for the first time: anyone on npm is
+coming from v0.12.193 and gets both releases. Read the v0.12.194 entry below too.
+
+- **img2img URL downloads check what a host resolves to** — the v0.12.194 fix, first on npm in this release. See below.
+- **GPT-6.3 Astra** (`openai/gpt-6.3-astra`), OpenAI's newest flagship, live on Base, Solana, Arc and api.blockrun.ai: $8/$40 per 1M (cached input $0.40, cache write $10, the whole request $16/$60 above 272K input), 1.05M context, 128K output, with vision, reasoning and tool calling. It is on the `/model` picker at the head of the GPT-6 group, and takes the newest-OpenAI-flagship rung in the COMPLEX chains (auto, premium and agentic), ahead of GPT-5.5. No primary changes, and eco is untouched.
+- **Retired routing rungs retargeted to the models the gateways serve.** Five ids in the routing chains were retired upstream, and the gateways redirect them before pricing, so XClawRouter reported and estimated one model while another answered. Each moves in place to the gateway's redirect target, and a later duplicate in the same chain is dropped: `google/gemini-2.5-flash` → `google/gemini-3.5-flash-lite` (this was the auto SIMPLE primary and the classifier model), `google/gemini-2.5-pro` → `google/gemini-3.8-flash`, `openai/o4-mini` and `openai/o3` → `openai/gpt-5.4-mini`, `xiaomi/mimo-v2.5` → `deepseek/deepseek-v4.1-flash`.
+- **Eleven retired models marked deprecated, with the gateway's redirect target as `fallbackModel`** — `openai/gpt-5-mini`, `openai/o1`, `openai/o1-mini`, `openai/o3`, `openai/o3-mini`, `openai/o4-mini`, `google/gemini-3.5-flash`, `google/gemini-2.5-pro`, `google/gemini-2.5-flash`, `xiaomi/mimo-v2.5`, `xiaomi/mimo-v2.5-pro`. The eight of them still in the picker are dropped from it. A pinned retired id still works: the gateway redirects it.
+- **Shorthands follow the redirect** — `o1`, `o1-mini`, `o3` → `openai/gpt-5.4-mini`; `gemini` → `google/gemini-3.8-flash`; `flash` → `google/gemini-3.5-flash-lite`; `gemini-3.5-flash` → `google/gemini-3.6-flash`. Haiku 4.5 and Kimi K3 are untouched: both are still served at their own price.
+- **New guard** — `retired-models.test.ts` covers the routing chains, duplicates, the classifier, the registry, the shorthands and the picker.
+- **Releases publish from CI** — `.github/workflows/publish.yml` publishes to npm with provenance when `package.json` on `main` carries a version npm does not have yet.
+- Model and catalog counts in the README, docs and skill synced from blockrun.ai/brand/numbers.json.
+- The README tier and model tables, the "best value" line and the skill's SIMPLE example no longer name the retired `google/gemini-2.5-flash` or MiMo V2.5; AUTO SIMPLE is `google/gemini-3.5-flash-lite`.
+
+---
+
 ## v0.12.194 — October 22, 2026
+
+_Never published to npm. Everything below ships in v0.12.195._
 
 Security release. Also ships the catalog changes merged since v0.12.193
 (the 2026-10-20 sync with the live gateway, DeepSeek V4.1 Flash, retired free

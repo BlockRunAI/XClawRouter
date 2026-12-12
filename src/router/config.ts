@@ -1090,8 +1090,9 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
         "anthropic/claude-sonnet-4.6", // 2,110ms, IQ 52 — quality fallback
         "deepseek/deepseek-chat", // 1,431ms, IQ 32
         "google/gemini-3.5-flash-lite", // cheap last resort (gemini-2.5-flash's successor)
-        "openai/gpt-5.5", // Newest OpenAI flagship — 1M+ ctx, native agent + computer use; benchmark TBD
-        "openai/gpt-5.4", // 6,213ms, IQ 57 — previous flagship, benchmarked
+        "openai/gpt-6.3-astra", // Newest OpenAI flagship ($8/$40, 1.05M ctx, 2026-12-11); benchmark TBD
+        "openai/gpt-5.5", // Previous OpenAI flagship ($5/$30) — 1M+ ctx, native agent + computer use
+        "openai/gpt-5.4", // 6,213ms, IQ 57 — older flagship, benchmarked
       ],
     },
     REASONING: {
@@ -1188,8 +1189,9 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
         "anthropic/claude-sonnet-4.6",
         "xai/grok-4.3", // 503-resistant flagship
         "moonshot/kimi-k3", // Moonshot flagship, independent infra
-        "openai/gpt-5.5", // Newest OpenAI flagship — 1M+ ctx, native agent + computer use
-        "openai/gpt-5.4", // Previous flagship (slow but stable, benchmarked at 6,213ms)
+        "openai/gpt-6.3-astra", // Newest OpenAI flagship ($8/$40, 1.05M ctx, 2026-12-11)
+        "openai/gpt-5.5", // Previous OpenAI flagship — 1M+ ctx, native agent + computer use
+        "openai/gpt-5.4", // Older flagship (slow but stable, benchmarked at 6,213ms)
         "openai/gpt-5.3-codex",
         "deepseek/deepseek-chat", // Cheap, reliable
         "free/nemotron-3.5-lightning", // free ultimate backstop
@@ -1235,8 +1237,9 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
         "anthropic/claude-opus-4.7",
         "xai/grok-4.3", // 1,348ms — strong tool use, independent infra
         "moonshot/kimi-k3", // strong tool use, independent infra
-        "openai/gpt-5.5", // Newest flagship — native agent + computer use (exactly the agentic-tier use case)
-        "openai/gpt-5.4", // Previous flagship — 6,213ms, reliable
+        "openai/gpt-6.3-astra", // Newest OpenAI flagship — vision, reasoning, tool calling ($8/$40)
+        "openai/gpt-5.5", // Previous flagship — native agent + computer use (exactly the agentic-tier use case)
+        "openai/gpt-5.4", // Older flagship — 6,213ms, reliable
         "deepseek/deepseek-chat", // 1,431ms — cheap, reliable
         "free/nemotron-3.5-lightning", // free ultimate backstop
       ],

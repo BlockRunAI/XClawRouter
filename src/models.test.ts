@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { BLOCKRUN_MODELS, MODEL_ALIASES, resolveModelAlias } from "./models.js";
+import { DEFAULT_ROUTING_CONFIG } from "./router/config.js";
 import { TOP_MODELS } from "./top-models.js";
 
 describe("resolveModelAlias", () => {
@@ -173,5 +174,50 @@ describe("DeepSeek V4.1 Flash (2026-10-20)", () => {
       expect(resolveModelAlias(alias), alias).toBe("free/nemotron-3.5-lightning");
     }
     expect(Object.values(MODEL_ALIASES)).not.toContain("free/deepseek-v4-flash");
+  });
+});
+
+describe("GPT-6.3 Astra (2026-12-11)", () => {
+  const ID = "openai/gpt-6.3-astra";
+
+  it("carries the gateway's rate, window and capabilities", () => {
+    // blockrun.ai and sol.blockrun.ai /api/v1/models on 2026-12-11.
+    const m = BLOCKRUN_MODELS.find((x) => x.id === ID);
+    expect(m).toMatchObject({
+      name: "GPT-6.3 Astra",
+      version: "6.3",
+      inputPrice: 8,
+      outputPrice: 40,
+      contextWindow: 1_050_000,
+      maxOutput: 128_000,
+      reasoning: true,
+      vision: true,
+      agentic: true,
+      toolCalling: true,
+    });
+    expect(m?.deprecated).toBeUndefined();
+    expect(m?.fallbackModel).toBeUndefined();
+    expect(BLOCKRUN_MODELS.filter((x) => x.id === ID)).toHaveLength(1);
+  });
+
+  it("is pinnable and on the picker", () => {
+    expect(resolveModelAlias(ID)).toBe(ID);
+    expect(resolveModelAlias(`blockrun/${ID}`)).toBe(ID);
+    expect(TOP_MODELS).toContain(ID);
+  });
+
+  it("takes the newest-OpenAI-flagship rung ahead of gpt-5.5 in every COMPLEX chain", () => {
+    for (const set of ["tiers", "premiumTiers", "agenticTiers"] as const) {
+      const complex = DEFAULT_ROUTING_CONFIG[set]?.COMPLEX;
+      expect(complex, set).toBeDefined();
+      const chain = [complex!.primary, ...complex!.fallback];
+      const at = chain.indexOf(ID);
+      expect(at, `${set}.COMPLEX: ${chain.join(", ")}`).toBeGreaterThan(-1);
+      expect(chain[at + 1], `${set}.COMPLEX`).toBe("openai/gpt-5.5");
+    }
+    // Eco stays cheap: the $8/$40 flagship never enters it.
+    for (const config of Object.values(DEFAULT_ROUTING_CONFIG.ecoTiers ?? {})) {
+      expect([config.primary, ...config.fallback]).not.toContain(ID);
+    }
   });
 });
