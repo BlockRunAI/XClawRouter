@@ -28872,7 +28872,7 @@ var require_websocket = __commonJS({
     var net = __require("net");
     var tls = __require("tls");
     var { randomBytes: randomBytes7, createHash: createHash4 } = __require("crypto");
-    var { Duplex, Readable: Readable2 } = __require("stream");
+    var { Duplex, Readable: Readable3 } = __require("stream");
     var { URL: URL2 } = __require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
     var Receiver2 = require_receiver();
@@ -37428,10 +37428,10 @@ var require_util2 = __commonJS({
     function TAOCheck() {
       return "success";
     }
-    function appendFetchMetadata(httpRequest) {
+    function appendFetchMetadata(httpRequest2) {
       let header = null;
-      header = httpRequest.mode;
-      httpRequest.headersList.set("sec-fetch-mode", header, true);
+      header = httpRequest2.mode;
+      httpRequest2.headersList.set("sec-fetch-mode", header, true);
     }
     function appendRequestOriginHeader(request) {
       let serializedOrigin = request.origin;
@@ -43880,7 +43880,7 @@ var require_readable = __commonJS({
     "use strict";
     var assert8 = __require("assert");
     var { addAbortListener } = __require("events");
-    var { Readable: Readable2 } = __require("stream");
+    var { Readable: Readable3 } = __require("stream");
     var { RequestAbortedError, NotSupportedError, InvalidArgumentError, AbortError } = require_errors();
     var util2 = require_util();
     var { ReadableStreamFrom } = require_util();
@@ -43894,7 +43894,7 @@ var require_readable = __commonJS({
     var kBytesRead = /* @__PURE__ */ Symbol("kBytesRead");
     var noop = () => {
     };
-    var BodyReadable = class extends Readable2 {
+    var BodyReadable = class extends Readable3 {
       /**
        * @param {object} opts
        * @param {(this: Readable, size: number) => void} opts.resume
@@ -44283,7 +44283,7 @@ var require_api_request = __commonJS({
     "use strict";
     var assert8 = __require("assert");
     var { AsyncResource } = __require("async_hooks");
-    var { Readable: Readable2 } = require_readable();
+    var { Readable: Readable3 } = require_readable();
     var { InvalidArgumentError, RequestAbortedError } = require_errors();
     var util2 = require_util();
     function noop() {
@@ -44367,7 +44367,7 @@ var require_api_request = __commonJS({
         const parsedHeaders = headers;
         const contentType = parsedHeaders?.["content-type"];
         const contentLength = parsedHeaders?.["content-length"];
-        const res = new Readable2({
+        const res = new Readable3({
           resume: () => controller.resume(),
           abort: (reason) => controller.abort(reason),
           contentType,
@@ -44706,7 +44706,7 @@ var require_api_pipeline = __commonJS({
   "node_modules/undici/lib/api/api-pipeline.js"(exports, module) {
     "use strict";
     var {
-      Readable: Readable2,
+      Readable: Readable3,
       Duplex,
       PassThrough
     } = __require("stream");
@@ -44722,7 +44722,7 @@ var require_api_pipeline = __commonJS({
     function noop() {
     }
     var kResume = /* @__PURE__ */ Symbol("resume");
-    var PipelineRequest = class extends Readable2 {
+    var PipelineRequest = class extends Readable3 {
       constructor() {
         super({ autoDestroy: true });
         this[kResume] = null;
@@ -44739,7 +44739,7 @@ var require_api_pipeline = __commonJS({
         callback(err);
       }
     };
-    var PipelineResponse = class extends Readable2 {
+    var PipelineResponse = class extends Readable3 {
       constructor(resume) {
         super({ autoDestroy: true });
         this[kResume] = resume;
@@ -47489,7 +47489,7 @@ var require_dump = __commonJS({
 var require_dns = __commonJS({
   "node_modules/undici/lib/interceptor/dns.js"(exports, module) {
     "use strict";
-    var { isIP } = __require("net");
+    var { isIP: isIP2 } = __require("net");
     var { lookup } = __require("dns");
     var DecoratorHandler = require_decorator_handler();
     var { InvalidArgumentError, InformationalError } = require_errors();
@@ -47895,7 +47895,7 @@ var require_dns = __commonJS({
       return (dispatch) => {
         return function dnsInterceptor(origDispatchOpts, handler) {
           const origin = origDispatchOpts.origin.constructor === URL ? origDispatchOpts.origin : new URL(origDispatchOpts.origin);
-          if (isIP(origin.hostname) !== 0) {
+          if (isIP2(origin.hostname) !== 0) {
             return dispatch(origDispatchOpts, handler);
           }
           instance.runLookup(origin, origDispatchOpts, (err, newOrigin) => {
@@ -49339,7 +49339,7 @@ var require_cache2 = __commonJS({
   "node_modules/undici/lib/interceptor/cache.js"(exports, module) {
     "use strict";
     var assert8 = __require("assert");
-    var { Readable: Readable2 } = __require("stream");
+    var { Readable: Readable3 } = __require("stream");
     var util2 = require_util();
     var CacheHandler = require_cache_handler();
     var MemoryCacheStore = require_memory_cache_store();
@@ -49435,7 +49435,7 @@ var require_cache2 = __commonJS({
       return dispatch(opts, new CacheHandler(globalOpts, cacheKey2, handler));
     }
     function sendCachedValue(handler, opts, result, age, context, isStale2) {
-      const stream = util2.isStream(result.body) ? result.body : Readable2.from(result.body ?? []);
+      const stream = util2.isStream(result.body) ? result.body : Readable3.from(result.body ?? []);
       assert8(!stream.destroyed, "stream should not be destroyed");
       assert8(!stream.readableDidRead, "stream should not be readableDidRead");
       const controller = {
@@ -52558,7 +52558,7 @@ var require_fetch = __commonJS({
       subresourceSet
     } = require_constants4();
     var EE = __require("events");
-    var { Readable: Readable2, pipeline: pipeline2, finished: finished2, isErrored, isReadable } = __require("stream");
+    var { Readable: Readable3, pipeline: pipeline2, finished: finished2, isErrored, isReadable } = __require("stream");
     var { addAbortListener, bufferToLowerCasedHeaderName } = require_util();
     var { dataURLProcessor, serializeAMimeType, minimizeSupportedMimeType } = require_data_url();
     var { getGlobalDispatcher } = require_global2();
@@ -53168,85 +53168,85 @@ var require_fetch = __commonJS({
     async function httpNetworkOrCacheFetch(fetchParams, isAuthenticationFetch = false, isNewConnectionFetch = false) {
       const request = fetchParams.request;
       let httpFetchParams = null;
-      let httpRequest = null;
+      let httpRequest2 = null;
       let response = null;
       const httpCache = null;
       const revalidatingFlag = false;
       if (request.window === "no-window" && request.redirect === "error") {
         httpFetchParams = fetchParams;
-        httpRequest = request;
+        httpRequest2 = request;
       } else {
-        httpRequest = cloneRequest(request);
+        httpRequest2 = cloneRequest(request);
         httpFetchParams = { ...fetchParams };
-        httpFetchParams.request = httpRequest;
+        httpFetchParams.request = httpRequest2;
       }
       const includeCredentials = request.credentials === "include" || request.credentials === "same-origin" && request.responseTainting === "basic";
-      const contentLength = httpRequest.body ? httpRequest.body.length : null;
+      const contentLength = httpRequest2.body ? httpRequest2.body.length : null;
       let contentLengthHeaderValue = null;
-      if (httpRequest.body == null && ["POST", "PUT"].includes(httpRequest.method)) {
+      if (httpRequest2.body == null && ["POST", "PUT"].includes(httpRequest2.method)) {
         contentLengthHeaderValue = "0";
       }
       if (contentLength != null) {
         contentLengthHeaderValue = isomorphicEncode(`${contentLength}`);
       }
-      if (contentLengthHeaderValue != null && !httpRequest.headersList.contains("content-length", true)) {
-        httpRequest.headersList.append("content-length", contentLengthHeaderValue, true);
+      if (contentLengthHeaderValue != null && !httpRequest2.headersList.contains("content-length", true)) {
+        httpRequest2.headersList.append("content-length", contentLengthHeaderValue, true);
       }
-      if (contentLength != null && httpRequest.keepalive) {
+      if (contentLength != null && httpRequest2.keepalive) {
       }
-      if (webidl.is.URL(httpRequest.referrer)) {
-        httpRequest.headersList.append("referer", isomorphicEncode(httpRequest.referrer.href), true);
+      if (webidl.is.URL(httpRequest2.referrer)) {
+        httpRequest2.headersList.append("referer", isomorphicEncode(httpRequest2.referrer.href), true);
       }
-      appendRequestOriginHeader(httpRequest);
-      appendFetchMetadata(httpRequest);
-      if (!httpRequest.headersList.contains("user-agent", true)) {
-        httpRequest.headersList.append("user-agent", defaultUserAgent, true);
+      appendRequestOriginHeader(httpRequest2);
+      appendFetchMetadata(httpRequest2);
+      if (!httpRequest2.headersList.contains("user-agent", true)) {
+        httpRequest2.headersList.append("user-agent", defaultUserAgent, true);
       }
-      if (httpRequest.cache === "default" && (httpRequest.headersList.contains("if-modified-since", true) || httpRequest.headersList.contains("if-none-match", true) || httpRequest.headersList.contains("if-unmodified-since", true) || httpRequest.headersList.contains("if-match", true) || httpRequest.headersList.contains("if-range", true))) {
-        httpRequest.cache = "no-store";
+      if (httpRequest2.cache === "default" && (httpRequest2.headersList.contains("if-modified-since", true) || httpRequest2.headersList.contains("if-none-match", true) || httpRequest2.headersList.contains("if-unmodified-since", true) || httpRequest2.headersList.contains("if-match", true) || httpRequest2.headersList.contains("if-range", true))) {
+        httpRequest2.cache = "no-store";
       }
-      if (httpRequest.cache === "no-cache" && !httpRequest.preventNoCacheCacheControlHeaderModification && !httpRequest.headersList.contains("cache-control", true)) {
-        httpRequest.headersList.append("cache-control", "max-age=0", true);
+      if (httpRequest2.cache === "no-cache" && !httpRequest2.preventNoCacheCacheControlHeaderModification && !httpRequest2.headersList.contains("cache-control", true)) {
+        httpRequest2.headersList.append("cache-control", "max-age=0", true);
       }
-      if (httpRequest.cache === "no-store" || httpRequest.cache === "reload") {
-        if (!httpRequest.headersList.contains("pragma", true)) {
-          httpRequest.headersList.append("pragma", "no-cache", true);
+      if (httpRequest2.cache === "no-store" || httpRequest2.cache === "reload") {
+        if (!httpRequest2.headersList.contains("pragma", true)) {
+          httpRequest2.headersList.append("pragma", "no-cache", true);
         }
-        if (!httpRequest.headersList.contains("cache-control", true)) {
-          httpRequest.headersList.append("cache-control", "no-cache", true);
+        if (!httpRequest2.headersList.contains("cache-control", true)) {
+          httpRequest2.headersList.append("cache-control", "no-cache", true);
         }
       }
-      if (httpRequest.headersList.contains("range", true)) {
-        httpRequest.headersList.append("accept-encoding", "identity", true);
+      if (httpRequest2.headersList.contains("range", true)) {
+        httpRequest2.headersList.append("accept-encoding", "identity", true);
       }
-      if (!httpRequest.headersList.contains("accept-encoding", true)) {
-        if (urlHasHttpsScheme(requestCurrentURL(httpRequest))) {
-          httpRequest.headersList.append("accept-encoding", "br, gzip, deflate", true);
+      if (!httpRequest2.headersList.contains("accept-encoding", true)) {
+        if (urlHasHttpsScheme(requestCurrentURL(httpRequest2))) {
+          httpRequest2.headersList.append("accept-encoding", "br, gzip, deflate", true);
         } else {
-          httpRequest.headersList.append("accept-encoding", "gzip, deflate", true);
+          httpRequest2.headersList.append("accept-encoding", "gzip, deflate", true);
         }
       }
-      httpRequest.headersList.delete("host", true);
+      httpRequest2.headersList.delete("host", true);
       if (includeCredentials) {
-        if (!httpRequest.headersList.contains("authorization", true)) {
+        if (!httpRequest2.headersList.contains("authorization", true)) {
           let authorizationValue = null;
-          if (hasAuthenticationEntry(httpRequest) && (httpRequest.useURLCredentials === void 0 || !includesCredentials(requestCurrentURL(httpRequest)))) {
-          } else if (includesCredentials(requestCurrentURL(httpRequest)) && isAuthenticationFetch) {
-            const { username, password } = requestCurrentURL(httpRequest);
+          if (hasAuthenticationEntry(httpRequest2) && (httpRequest2.useURLCredentials === void 0 || !includesCredentials(requestCurrentURL(httpRequest2)))) {
+          } else if (includesCredentials(requestCurrentURL(httpRequest2)) && isAuthenticationFetch) {
+            const { username, password } = requestCurrentURL(httpRequest2);
             authorizationValue = `Basic ${Buffer.from(`${username}:${password}`).toString("base64")}`;
           }
           if (authorizationValue !== null) {
-            httpRequest.headersList.append("Authorization", authorizationValue, false);
+            httpRequest2.headersList.append("Authorization", authorizationValue, false);
           }
         }
       }
       if (httpCache == null) {
-        httpRequest.cache = "no-store";
+        httpRequest2.cache = "no-store";
       }
-      if (httpRequest.cache !== "no-store" && httpRequest.cache !== "reload") {
+      if (httpRequest2.cache !== "no-store" && httpRequest2.cache !== "reload") {
       }
       if (response == null) {
-        if (httpRequest.cache === "only-if-cached") {
+        if (httpRequest2.cache === "only-if-cached") {
           return makeNetworkError("only if cached");
         }
         const forwardResponse = await httpNetworkFetch(
@@ -53254,7 +53254,7 @@ var require_fetch = __commonJS({
           includeCredentials,
           isNewConnectionFetch
         );
-        if (!safeMethodsSet.has(httpRequest.method) && forwardResponse.status >= 200 && forwardResponse.status <= 399) {
+        if (!safeMethodsSet.has(httpRequest2.method) && forwardResponse.status >= 200 && forwardResponse.status <= 399) {
         }
         if (revalidatingFlag && forwardResponse.status === 304) {
         }
@@ -53262,12 +53262,12 @@ var require_fetch = __commonJS({
           response = forwardResponse;
         }
       }
-      response.urlList = [...httpRequest.urlList];
-      if (httpRequest.headersList.contains("range", true)) {
+      response.urlList = [...httpRequest2.urlList];
+      if (httpRequest2.headersList.contains("range", true)) {
         response.rangeRequested = true;
       }
       response.requestIncludesCredentials = includeCredentials;
-      if (response.status === 401 && httpRequest.responseTainting !== "cors" && includeCredentials && (request.useURLCredentials !== void 0 || isTraversableNavigable(request.traversableForUserPrompts))) {
+      if (response.status === 401 && httpRequest2.responseTainting !== "cors" && includeCredentials && (request.useURLCredentials !== void 0 || isTraversableNavigable(request.traversableForUserPrompts))) {
         if (request.body != null) {
           if (request.body.source == null) {
             return response;
@@ -53518,7 +53518,7 @@ var require_fetch = __commonJS({
                 const headersList = new HeadersList();
                 appendHeadersListFromResponseHeaders(headersList, headers, rawHeaders);
                 const location = headersList.get("location", true);
-                this.body = new Readable2({ read: () => controller.resume() });
+                this.body = new Readable3({ read: () => controller.resume() });
                 const willFollow = location && request.redirect === "follow" && redirectStatusSet.has(status);
                 const decoders = [];
                 if (request.method !== "HEAD" && request.method !== "CONNECT" && !nullBodyStatus.includes(status) && !willFollow) {
@@ -59120,11 +59120,13 @@ var MODEL_ALIASES = {
   "gpt-5-nano": "openai/gpt-5.4-nano",
   codex: "openai/gpt-5.3-codex",
   mini: "openai/gpt-4o-mini",
-  o1: "openai/o1",
-  // o1-mini delisted by OpenAI 2026-06-06 — mirror the gateway redirect.
-  "openai/o1-mini": "openai/o4-mini",
-  "o1-mini": "openai/o4-mini",
-  o3: "openai/o3",
+  // The o-series is retired (o1, o1-mini, o3-mini, o4-mini 2026-10-23; o3
+  // 2026-12-11). The gateways redirect every one to gpt-5.4-mini, so the
+  // shorthands follow the redirect instead of chaining through it.
+  o1: "openai/gpt-5.4-mini",
+  "openai/o1-mini": "openai/gpt-5.4-mini",
+  "o1-mini": "openai/gpt-5.4-mini",
+  o3: "openai/gpt-5.4-mini",
   // OpenAI Codex prefix aliases (OpenClaw v2026.4.5 openai-codex/ model ID format)
   "openai-codex/gpt-5.4-mini": "openai/gpt-5.4-mini",
   "gpt-5.4-mini": "openai/gpt-5.4-mini",
@@ -59132,6 +59134,11 @@ var MODEL_ALIASES = {
   deepseek: "deepseek/deepseek-chat",
   "deepseek-chat": "deepseek/deepseek-chat",
   reasoner: "deepseek/deepseek-reasoner",
+  // DeepSeek V4.1 Flash (2026-10-20) — PAID, same $0.14/$0.28 as deepseek-chat.
+  // Explicit pins only; the free-tier v4-flash names below never move onto it.
+  "deepseek-v4.1-flash": "deepseek/deepseek-v4.1-flash",
+  "deepseek-v4-1-flash": "deepseek/deepseek-v4.1-flash",
+  "v4.1-flash": "deepseek/deepseek-v4.1-flash",
   // Kimi / Moonshot — K2.6 is the featured flagship on BlockRun (K2.5 hidden in
   // BlockRun's UI 2026-04-28). Bare aliases now resolve to K2.6. Users who
   // explicitly pinned "kimi-k2.5" continue to get K2.5 (cost-stability opt-in:
@@ -59150,11 +59157,15 @@ var MODEL_ALIASES = {
   // redirect to its successor so pinned callers land on 3.1-pro, not an error.
   "google/gemini-3-pro-preview": "google/gemini-3.1-pro",
   "gemini-3-pro-preview": "google/gemini-3.1-pro",
-  gemini: "google/gemini-2.5-pro",
-  flash: "google/gemini-2.5-flash",
+  // Google retired Gemini 2.5 on 2026-12-01: the gateways answer 2.5 Pro with
+  // gemini-3.8-flash and 2.5 Flash with gemini-3.5-flash-lite (text-only), so
+  // the bare shorthands follow the redirect.
+  gemini: "google/gemini-3.8-flash",
+  flash: "google/gemini-3.5-flash-lite",
   "gemini-3.1-pro-preview": "google/gemini-3.1-pro",
   "google/gemini-3.1-pro-preview": "google/gemini-3.1-pro",
-  "gemini-3.5-flash": "google/gemini-3.5-flash",
+  // Retired 2026-11-24; the gateways serve it as gemini-3.6-flash.
+  "gemini-3.5-flash": "google/gemini-3.6-flash",
   "gemini-3.1-flash-lite": "google/gemini-3.1-flash-lite",
   "gemini-2.5-flash-lite": "google/gemini-2.5-flash-lite",
   // xAI — grok-4.3 is the public flagship since 2026-06-04 (grok-3 and the
@@ -59162,7 +59173,9 @@ var MODEL_ALIASES = {
   // IDs still resolve for pinned users).
   grok: "xai/grok-4.3",
   "grok-4.3": "xai/grok-4.3",
-  "grok-fast": "xai/grok-4-fast-reasoning",
+  // grok-4-fast-* are redirected server-side to grok-4-1-fast-* (Azure Foundry
+  // EOL'd the 4-fast line); follow the redirect instead of chaining through it.
+  "grok-fast": "xai/grok-4-1-fast-reasoning",
   "grok-build": "xai/grok-build-0.1",
   "grok-code": "xai/grok-build-0.1",
   // xAI's agentic coding model (Build 0.1, 2026-06-04)
@@ -59171,11 +59184,12 @@ var MODEL_ALIASES = {
   // bare alias
   "xai/grok-code-fast-1": "deepseek/deepseek-chat",
   // delisted 2026-03-12
-  "xai/grok-3-fast": "xai/grok-4-fast-reasoning",
-  // delisted (too expensive)
+  "xai/grok-3-fast": "xai/grok-4-1-fast-reasoning",
+  // delisted (too expensive); follows the 4-fast redirect
   // NVIDIA — backward compat aliases (nvidia/xxx → free/xxx)
   // Default free model is nemotron-3.5-lightning as of the 2026-08-31 rebuild;
-  // gpt-oss-120b held this slot until it died upstream on 2026-08-16. The
+  // gpt-oss-120b held this slot until it died upstream on 2026-08-16 (NVIDIA
+  // then published its EOL on 2026-09-03; the gateway redirects it). The
   // model-specific aliases below still resolve to their original targets even
   // where those are retired — the entries stay in BLOCKRUN_MODELS so an
   // explicit pin keeps working; they are simply off the picker and the
@@ -59186,64 +59200,71 @@ var MODEL_ALIASES = {
   "gpt-20b": "free/gpt-oss-20b",
   "nvidia/gpt-oss-120b": "free/gpt-oss-120b",
   "nvidia/gpt-oss-20b": "free/gpt-oss-20b",
-  "nvidia/deepseek-v3.2": "free/deepseek-v4-flash",
-  // v3.2 phased out 2026-04-29; v4-pro also down → v4-flash
-  "free/deepseek-v3.2": "free/deepseek-v4-flash",
-  // local pin redirect
-  "nvidia/deepseek-v4-pro": "free/deepseek-v4-flash",
-  // NVIDIA v4-pro down → v4-flash
-  "free/deepseek-v4-pro": "free/deepseek-v4-flash",
-  // NVIDIA upstream down 2026-05-14
-  "nvidia/deepseek-v4-flash": "free/deepseek-v4-flash",
+  // The whole nvidia/deepseek-* family is dead upstream (v4-flash 410'd
+  // 2026-08-12). v3.2/v4-pro used to chain through v4-flash and now land on
+  // the live free default instead of a second dead model. On 2026-10-20 the
+  // gateway removed nvidia/deepseek-v4-flash outright (400 Unknown model, no
+  // redirect), so the ids naming v4-flash follow the free default too — never
+  // the paid deepseek-v4.1-flash that replaced it.
+  "nvidia/deepseek-v3.2": "free/nemotron-3.5-lightning",
+  "free/deepseek-v3.2": "free/nemotron-3.5-lightning",
+  "nvidia/deepseek-v4-pro": "free/nemotron-3.5-lightning",
+  "free/deepseek-v4-pro": "free/nemotron-3.5-lightning",
+  "nvidia/deepseek-v4-flash": "free/nemotron-3.5-lightning",
   "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": "free/nemotron-3-nano-omni-30b-a3b-reasoning",
   "nvidia/qwen3-coder-480b": "free/qwen3-coder-480b",
   "qwen/qwen3-coder-480b-a35b-instruct": "free/qwen3-coder-480b",
-  "nvidia/glm-4.7": "free/qwen3-coder-480b",
+  "nvidia/glm-4.7": "free/glm-4.7",
+  // names the model itself — the gateway redirects it
   "nvidia/llama-4-maverick": "free/llama-4-maverick",
-  "nvidia/qwen3-next-80b-a3b-thinking": "free/llama-4-maverick",
-  "nvidia/mistral-small-4-119b": "free/llama-4-maverick",
-  // NVIDIA upstream timing out — hidden + redirected server-side 2026-06-08
-  // Retired free IDs → successors (mirror server-side redirects)
-  "nvidia/nemotron-ultra-253b": "free/llama-4-maverick",
-  "nvidia/nemotron-3-super-120b": "free/llama-4-maverick",
-  "nvidia/nemotron-super-49b": "free/llama-4-maverick",
-  "nvidia/mistral-large-3-675b": "free/llama-4-maverick",
-  "nvidia/devstral-2-123b": "free/qwen3-coder-480b",
-  "free/nemotron-ultra-253b": "free/llama-4-maverick",
-  "free/nemotron-3-super-120b": "free/llama-4-maverick",
-  "free/nemotron-super-49b": "free/llama-4-maverick",
-  "free/mistral-large-3-675b": "free/llama-4-maverick",
-  "free/devstral-2-123b": "free/qwen3-coder-480b",
-  // Free model shorthand aliases
-  "deepseek-free": "free/deepseek-v4-flash",
-  // was v4-pro; NVIDIA v4-pro down 2026-05-14
-  "deepseek-v4-pro": "free/deepseek-v4-flash",
-  // NVIDIA v4-pro down → v4-flash
-  "deepseek-v4-flash": "free/deepseek-v4-flash",
-  "v4-pro": "free/deepseek-v4-flash",
-  // NVIDIA v4-pro down → v4-flash
-  "v4-flash": "free/deepseek-v4-flash",
-  "mistral-free": "free/llama-4-maverick",
-  "glm-free": "free/qwen3-coder-480b",
-  "llama-free": "free/llama-4-maverick",
-  "qwen-coder": "free/qwen3-coder-480b",
-  "qwen-coder-free": "free/qwen3-coder-480b",
-  "qwen-thinking": "free/llama-4-maverick",
-  "qwen3-next": "free/llama-4-maverick",
-  "mistral-small": "free/llama-4-maverick",
+  // Retired free IDs that X never carried as catalog entries. These used to
+  // point at llama-4-maverick / qwen3-coder-480b, both themselves dead upstream,
+  // so every one of them chained through a second retired model (and silently
+  // defeated /exclude). They now land on the live free default.
+  "nvidia/qwen3-next-80b-a3b-thinking": "free/nemotron-3.5-lightning",
+  "nvidia/mistral-small-4-119b": "free/nemotron-3.5-lightning",
+  "nvidia/nemotron-ultra-253b": "free/nemotron-3.5-lightning",
+  "nvidia/nemotron-3-super-120b": "free/nemotron-3.5-lightning",
+  "nvidia/nemotron-super-49b": "free/nemotron-3.5-lightning",
+  "nvidia/mistral-large-3-675b": "free/nemotron-3.5-lightning",
+  "nvidia/devstral-2-123b": "free/nemotron-3.5-lightning",
+  "free/nemotron-ultra-253b": "free/nemotron-3.5-lightning",
+  "free/nemotron-3-super-120b": "free/nemotron-3.5-lightning",
+  "free/nemotron-super-49b": "free/nemotron-3.5-lightning",
+  "free/mistral-large-3-675b": "free/nemotron-3.5-lightning",
+  "free/devstral-2-123b": "free/nemotron-3.5-lightning",
+  // Free model shorthand aliases. Generic "a free X" shorthands follow the
+  // live free tier (there is no free DeepSeek, Mistral, GLM or Qwen left on
+  // NVIDIA); shorthands that NAME a model (v4-flash, maverick) keep the real id
+  // and the gateway redirects them.
+  "deepseek-free": "free/nemotron-3.5-lightning",
+  "deepseek-v4-pro": "free/nemotron-3.5-lightning",
+  "deepseek-v4-flash": "free/nemotron-3.5-lightning",
+  "v4-pro": "free/nemotron-3.5-lightning",
+  "v4-flash": "free/nemotron-3.5-lightning",
+  "mistral-free": "free/nemotron-3.5-lightning",
+  "glm-free": "free/nemotron-3.5-lightning",
+  "llama-free": "free/llama-3.2-11b-vision",
+  // the only free Llama NVIDIA still serves
+  "qwen-coder": "free/nemotron-3.5-lightning",
+  "qwen-coder-free": "free/nemotron-3.5-lightning",
+  "qwen-thinking": "free/nemotron-3.5-lightning",
+  "qwen3-next": "free/nemotron-3.5-lightning",
+  "mistral-small": "free/nemotron-3.5-lightning",
   // Vision-capable free model — BlockRun's first
   "nemotron-omni": "free/nemotron-3-nano-omni-30b-a3b-reasoning",
   "nano-omni": "free/nemotron-3-nano-omni-30b-a3b-reasoning",
   "vision-free": "free/nemotron-3-nano-omni-30b-a3b-reasoning",
-  // Retired shorthand aliases redirect to successors
-  nemotron: "free/llama-4-maverick",
-  "nemotron-ultra": "free/llama-4-maverick",
-  "nemotron-253b": "free/llama-4-maverick",
-  "nemotron-super": "free/llama-4-maverick",
-  "nemotron-49b": "free/llama-4-maverick",
-  "nemotron-120b": "free/llama-4-maverick",
-  devstral: "free/qwen3-coder-480b",
-  "devstral-2": "free/qwen3-coder-480b",
+  // Retired shorthand aliases redirect to the live free default (they used to
+  // name llama-4-maverick / qwen3-coder-480b, both dead upstream).
+  nemotron: "free/nemotron-3.5-lightning",
+  "nemotron-ultra": "free/nemotron-3.5-lightning",
+  "nemotron-253b": "free/nemotron-3.5-lightning",
+  "nemotron-super": "free/nemotron-3.5-lightning",
+  "nemotron-49b": "free/nemotron-3.5-lightning",
+  "nemotron-120b": "free/nemotron-3.5-lightning",
+  devstral: "free/nemotron-3.5-lightning",
+  "devstral-2": "free/nemotron-3.5-lightning",
   maverick: "free/llama-4-maverick",
   free: "free/nemotron-3.5-lightning",
   // MiniMax (minimax → current flagship: M3)
@@ -59262,16 +59283,23 @@ var MODEL_ALIASES = {
   // Note: auto, eco, premium are virtual routing profiles registered in BLOCKRUN_MODELS
   // They don't need aliases since they're already top-level model IDs
   // Image generation
-  dalle: "openai/dall-e-3",
-  "dall-e": "openai/dall-e-3",
+  // dall-e-3 was delisted upstream 2026-05-25; the legacy aliases point at its
+  // OpenAI successor. black-forest/flux-1.1-pro has no gateway entry at all, so
+  // the flux aliases are gone rather than pointing at a guaranteed 400.
+  dalle: "openai/gpt-image-2",
+  "dall-e": "openai/gpt-image-2",
   "gpt-image": "openai/gpt-image-1",
+  "gpt-image-2": "openai/gpt-image-2",
   "nano-banana": "google/nano-banana",
   banana: "google/nano-banana",
   "banana-pro": "google/nano-banana-pro",
   "nano-banana-pro": "google/nano-banana-pro",
-  flux: "black-forest/flux-1.1-pro",
-  "flux-pro": "black-forest/flux-1.1-pro",
+  // Explicit pins — bare `nano-banana`/`grok-imagine` stay on the originals.
+  "nano-banana-2": "google/nano-banana-2",
+  "banana-2": "google/nano-banana-2",
+  seedream: "bytedance/seedream-5-pro",
   "grok-imagine": "xai/grok-imagine-image",
+  "grok-imagine-2": "xai/grok-imagine-image-2.0",
   "grok-imagine-pro": "xai/grok-imagine-image-pro",
   cogview: "zai/cogview-4",
   // Video generation
@@ -59279,7 +59307,13 @@ var MODEL_ALIASES = {
   seedance: "bytedance/seedance-1.5-pro",
   "seedance-1.5": "bytedance/seedance-1.5-pro",
   "seedance-2-fast": "bytedance/seedance-2.0-fast",
-  "seedance-2": "bytedance/seedance-2.0"
+  "seedance-2": "bytedance/seedance-2.0",
+  // Bare `seedance` stays on 1.5-pro, the cheapest; newer tiers are explicit pins.
+  "seedance-2-mini": "bytedance/seedance-2.0-mini",
+  "seedance-mini": "bytedance/seedance-2.0-mini",
+  "seedance-2.5": "bytedance/seedance-2.5",
+  "seedance-2-5": "bytedance/seedance-2.5",
+  "grok-video-1.5": "xai/grok-imagine-video-1.5"
 };
 function resolveModelAlias(model) {
   const normalized = model.trim().toLowerCase();
@@ -59364,8 +59398,11 @@ var BLOCKRUN_MODELS = [
     inputPrice: 0.25,
     outputPrice: 2,
     contextWindow: 2e5,
-    maxOutput: 65536,
-    toolCalling: true
+    maxOutput: 128e3,
+    toolCalling: true,
+    // RETIRED: the gateways redirect it to openai/gpt-5.6-luna before pricing.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.6-luna"
   },
   {
     id: "openai/gpt-5-nano",
@@ -59413,7 +59450,7 @@ var BLOCKRUN_MODELS = [
     version: "5.4",
     inputPrice: 2.5,
     outputPrice: 15,
-    contextWindow: 4e5,
+    contextWindow: 105e4,
     maxOutput: 128e3,
     reasoning: true,
     vision: true,
@@ -59438,7 +59475,7 @@ var BLOCKRUN_MODELS = [
     version: "5.4",
     inputPrice: 30,
     outputPrice: 180,
-    contextWindow: 4e5,
+    contextWindow: 105e4,
     maxOutput: 128e3,
     reasoning: true,
     toolCalling: true
@@ -59450,7 +59487,7 @@ var BLOCKRUN_MODELS = [
     inputPrice: 0.2,
     outputPrice: 1.25,
     contextWindow: 105e4,
-    maxOutput: 32768,
+    maxOutput: 128e3,
     toolCalling: true
   },
   // OpenAI GPT-5.3 Family
@@ -59465,7 +59502,12 @@ var BLOCKRUN_MODELS = [
     reasoning: true,
     vision: true,
     agentic: true,
-    toolCalling: true
+    toolCalling: true,
+    // RETIRED 2026-08-29: OpenAI answers 404 model_not_found upstream. The
+    // gateway marks it available:false and redirects it to gpt-5.2 at the same
+    // $1.75/$14. Entry kept so explicit pins stay priced; off the picker.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.2"
   },
   // OpenAI Codex Family
   {
@@ -59487,7 +59529,7 @@ var BLOCKRUN_MODELS = [
     inputPrice: 2,
     outputPrice: 8,
     contextWindow: 128e3,
-    maxOutput: 16384,
+    maxOutput: 32768,
     vision: true,
     toolCalling: true
   },
@@ -59498,7 +59540,7 @@ var BLOCKRUN_MODELS = [
     inputPrice: 0.4,
     outputPrice: 1.6,
     contextWindow: 128e3,
-    maxOutput: 16384,
+    maxOutput: 32768,
     toolCalling: true
   },
   {
@@ -59508,7 +59550,7 @@ var BLOCKRUN_MODELS = [
     inputPrice: 0.1,
     outputPrice: 0.4,
     contextWindow: 128e3,
-    maxOutput: 16384,
+    maxOutput: 32768,
     toolCalling: true
   },
   {
@@ -59543,7 +59585,10 @@ var BLOCKRUN_MODELS = [
     contextWindow: 2e5,
     maxOutput: 1e5,
     reasoning: true,
-    toolCalling: true
+    toolCalling: true,
+    // RETIRED: the gateways redirect it to openai/gpt-5.4-mini before pricing.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.4-mini"
   },
   {
     id: "openai/o1-mini",
@@ -59554,7 +59599,10 @@ var BLOCKRUN_MODELS = [
     contextWindow: 128e3,
     maxOutput: 65536,
     reasoning: true,
-    toolCalling: true
+    toolCalling: true,
+    // RETIRED: the gateways redirect it to openai/gpt-5.4-mini before pricing.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.4-mini"
   },
   {
     id: "openai/o3",
@@ -59565,7 +59613,10 @@ var BLOCKRUN_MODELS = [
     contextWindow: 2e5,
     maxOutput: 1e5,
     reasoning: true,
-    toolCalling: true
+    toolCalling: true,
+    // RETIRED: the gateways redirect it to openai/gpt-5.4-mini before pricing.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.4-mini"
   },
   {
     id: "openai/o3-mini",
@@ -59574,9 +59625,12 @@ var BLOCKRUN_MODELS = [
     inputPrice: 1.1,
     outputPrice: 4.4,
     contextWindow: 128e3,
-    maxOutput: 65536,
+    maxOutput: 1e5,
     reasoning: true,
-    toolCalling: true
+    toolCalling: true,
+    // RETIRED: the gateways redirect it to openai/gpt-5.4-mini before pricing.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.4-mini"
   },
   {
     id: "openai/o4-mini",
@@ -59585,9 +59639,12 @@ var BLOCKRUN_MODELS = [
     inputPrice: 1.1,
     outputPrice: 4.4,
     contextWindow: 128e3,
-    maxOutput: 65536,
+    maxOutput: 1e5,
     reasoning: true,
-    toolCalling: true
+    toolCalling: true,
+    // RETIRED: the gateways redirect it to openai/gpt-5.4-mini before pricing.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.4-mini"
   },
   // Anthropic - all Claude models excel at agentic workflows
   // Use newest versions (4.6) with full provider prefix
@@ -59598,7 +59655,7 @@ var BLOCKRUN_MODELS = [
     inputPrice: 1,
     outputPrice: 5,
     contextWindow: 2e5,
-    maxOutput: 8192,
+    maxOutput: 64e3,
     vision: true,
     agentic: true,
     toolCalling: true
@@ -59607,6 +59664,19 @@ var BLOCKRUN_MODELS = [
     id: "anthropic/claude-sonnet-4.6",
     name: "Claude Sonnet 4.6",
     version: "4.6",
+    inputPrice: 3,
+    outputPrice: 15,
+    contextWindow: 1e6,
+    maxOutput: 128e3,
+    reasoning: true,
+    vision: true,
+    agentic: true,
+    toolCalling: true
+  },
+  {
+    id: "anthropic/claude-sonnet-4.5",
+    name: "Claude Sonnet 4.5",
+    version: "4.5",
     inputPrice: 3,
     outputPrice: 15,
     contextWindow: 2e5,
@@ -59623,7 +59693,7 @@ var BLOCKRUN_MODELS = [
     inputPrice: 5,
     outputPrice: 25,
     contextWindow: 2e5,
-    maxOutput: 32e3,
+    maxOutput: 64e3,
     reasoning: true,
     vision: true,
     agentic: true,
@@ -59677,7 +59747,7 @@ var BLOCKRUN_MODELS = [
     version: "3.1",
     inputPrice: 2,
     outputPrice: 12,
-    contextWindow: 105e4,
+    contextWindow: 1048576,
     maxOutput: 65536,
     reasoning: true,
     vision: true,
@@ -59707,7 +59777,10 @@ var BLOCKRUN_MODELS = [
     maxOutput: 65536,
     reasoning: true,
     vision: true,
-    toolCalling: true
+    toolCalling: true,
+    // RETIRED: the gateways redirect it to google/gemini-3.6-flash before pricing.
+    deprecated: true,
+    fallbackModel: "google/gemini-3.6-flash"
   },
   {
     id: "google/gemini-3-flash-preview",
@@ -59715,7 +59788,7 @@ var BLOCKRUN_MODELS = [
     version: "3.0",
     inputPrice: 0.5,
     outputPrice: 3,
-    contextWindow: 1e6,
+    contextWindow: 1048576,
     maxOutput: 65536,
     vision: true
   },
@@ -59725,11 +59798,14 @@ var BLOCKRUN_MODELS = [
     version: "2.5",
     inputPrice: 1.25,
     outputPrice: 10,
-    contextWindow: 105e4,
+    contextWindow: 1048576,
     maxOutput: 65536,
     reasoning: true,
     vision: true,
-    toolCalling: true
+    toolCalling: true,
+    // RETIRED: the gateways redirect it to google/gemini-3.8-flash before pricing.
+    deprecated: true,
+    fallbackModel: "google/gemini-3.8-flash"
   },
   {
     id: "google/gemini-2.5-flash",
@@ -59737,10 +59813,13 @@ var BLOCKRUN_MODELS = [
     version: "2.5",
     inputPrice: 0.3,
     outputPrice: 2.5,
-    contextWindow: 1e6,
+    contextWindow: 1048576,
     maxOutput: 65536,
     vision: true,
-    toolCalling: true
+    toolCalling: true,
+    // RETIRED: the gateways redirect it to google/gemini-3.5-flash-lite before pricing.
+    deprecated: true,
+    fallbackModel: "google/gemini-3.5-flash-lite"
   },
   {
     id: "google/gemini-2.5-flash-lite",
@@ -59748,7 +59827,7 @@ var BLOCKRUN_MODELS = [
     version: "2.5",
     inputPrice: 0.1,
     outputPrice: 0.4,
-    contextWindow: 1e6,
+    contextWindow: 1048576,
     maxOutput: 65536,
     toolCalling: true
   },
@@ -59758,30 +59837,42 @@ var BLOCKRUN_MODELS = [
     version: "3.1",
     inputPrice: 0.25,
     outputPrice: 1.5,
-    contextWindow: 1e6,
-    maxOutput: 8192,
+    contextWindow: 1048576,
+    maxOutput: 65536,
     toolCalling: true
   },
   // DeepSeek
   {
     id: "deepseek/deepseek-chat",
-    name: "DeepSeek V4 Flash Chat",
-    version: "4-flash",
+    name: "DeepSeek Chat (V4.1 Flash)",
+    version: "4.1-flash",
     inputPrice: 0.14,
     outputPrice: 0.28,
-    contextWindow: 1e6,
-    maxOutput: 8192,
+    contextWindow: 1048576,
+    maxOutput: 65536,
     toolCalling: true
   },
   {
     id: "deepseek/deepseek-reasoner",
-    name: "DeepSeek V4 Flash Reasoner",
-    version: "4-flash",
+    name: "DeepSeek Reasoner (V4.1 Flash)",
+    version: "4.1-flash",
     inputPrice: 0.14,
     outputPrice: 0.28,
-    contextWindow: 1e6,
-    maxOutput: 8192,
+    contextWindow: 1048576,
+    maxOutput: 65536,
     reasoning: true,
+    toolCalling: true
+  },
+  {
+    // DeepSeek V4.1 Flash (blockrun 2026-10-20): same upstream, price and
+    // non-thinking mode as deepseek-chat, so the flags mirror deepseek-chat.
+    id: "deepseek/deepseek-v4.1-flash",
+    name: "DeepSeek V4.1 Flash",
+    version: "4.1-flash",
+    inputPrice: 0.14,
+    outputPrice: 0.28,
+    contextWindow: 1048576,
+    maxOutput: 65536,
     toolCalling: true
   },
   {
@@ -59852,7 +59943,11 @@ var BLOCKRUN_MODELS = [
     contextWindow: 131072,
     maxOutput: 16384,
     reasoning: true,
-    toolCalling: true
+    toolCalling: true,
+    // Server-side redirect on blockrun (MODEL_REDIRECTS): Azure Foundry EOL'd
+    // this line 2026-05-01, so the gateway serves it as grok-4-1-fast-non-reasoning. Kept for pins.
+    deprecated: true,
+    fallbackModel: "xai/grok-4-1-fast-non-reasoning"
   },
   // grok-3-fast removed - too expensive ($5/$25), use grok-4-fast instead
   {
@@ -59863,7 +59958,11 @@ var BLOCKRUN_MODELS = [
     outputPrice: 0.5,
     contextWindow: 131072,
     maxOutput: 16384,
-    toolCalling: true
+    toolCalling: true,
+    // Server-side redirect on blockrun (MODEL_REDIRECTS): Azure Foundry EOL'd
+    // this line 2026-05-01, so the gateway serves it as grok-4-1-fast-non-reasoning. Kept for pins.
+    deprecated: true,
+    fallbackModel: "xai/grok-4-1-fast-non-reasoning"
   },
   // xAI Grok 4 Family - Ultra-cheap fast models
   {
@@ -59875,7 +59974,11 @@ var BLOCKRUN_MODELS = [
     contextWindow: 131072,
     maxOutput: 16384,
     reasoning: true,
-    toolCalling: true
+    toolCalling: true,
+    // Server-side redirect on blockrun (MODEL_REDIRECTS): Azure Foundry EOL'd
+    // this line 2026-05-01, so the gateway serves it as grok-4-1-fast-reasoning. Kept for pins.
+    deprecated: true,
+    fallbackModel: "xai/grok-4-1-fast-reasoning"
   },
   {
     id: "xai/grok-4-fast-non-reasoning",
@@ -59885,7 +59988,11 @@ var BLOCKRUN_MODELS = [
     outputPrice: 0.5,
     contextWindow: 131072,
     maxOutput: 16384,
-    toolCalling: true
+    toolCalling: true,
+    // Server-side redirect on blockrun (MODEL_REDIRECTS): Azure Foundry EOL'd
+    // this line 2026-05-01, so the gateway serves it as grok-4-1-fast-non-reasoning. Kept for pins.
+    deprecated: true,
+    fallbackModel: "xai/grok-4-1-fast-non-reasoning"
   },
   {
     id: "xai/grok-4-1-fast-reasoning",
@@ -59930,7 +60037,11 @@ var BLOCKRUN_MODELS = [
     contextWindow: 131072,
     maxOutput: 16384,
     vision: true,
-    toolCalling: true
+    toolCalling: true,
+    // Retired upstream 2026-07-07 (HTTP 400 on api.x.ai, no route anywhere);
+    // the gateway redirects it to grok-4.3. Kept for pins.
+    deprecated: true,
+    fallbackModel: "xai/grok-4.3"
   },
   // xAI Grok 4.20 Family (hidden in picker; explicit-only — mirrors BlockRun hidden:true)
   {
@@ -60170,6 +60281,47 @@ var BLOCKRUN_MODELS = [
     toolCalling: true
   },
   {
+    // GPT-5.6 Pro tiers (blockrun #329): each base tier with pro reasoning mode,
+    // priced the same as its base tier.
+    id: "openai/gpt-5.6-sol-pro",
+    name: "GPT-5.6 Sol Pro",
+    version: "5.6",
+    inputPrice: 4,
+    outputPrice: 20,
+    contextWindow: 105e4,
+    maxOutput: 128e3,
+    reasoning: true,
+    vision: true,
+    agentic: true,
+    toolCalling: true
+  },
+  {
+    id: "openai/gpt-5.6-terra-pro",
+    name: "GPT-5.6 Terra Pro",
+    version: "5.6",
+    inputPrice: 2,
+    outputPrice: 12,
+    contextWindow: 105e4,
+    maxOutput: 128e3,
+    reasoning: true,
+    vision: true,
+    agentic: true,
+    toolCalling: true
+  },
+  {
+    id: "openai/gpt-5.6-luna-pro",
+    name: "GPT-5.6 Luna Pro",
+    version: "5.6",
+    inputPrice: 0.2,
+    outputPrice: 1.2,
+    contextWindow: 105e4,
+    maxOutput: 128e3,
+    reasoning: true,
+    vision: true,
+    agentic: true,
+    toolCalling: true
+  },
+  {
     id: "openai/gpt-5.5-pro",
     name: "GPT-5.5 Pro",
     version: "5.5",
@@ -60178,6 +60330,20 @@ var BLOCKRUN_MODELS = [
     contextWindow: 105e4,
     maxOutput: 128e3,
     reasoning: true,
+    vision: true,
+    toolCalling: true
+  },
+  {
+    // ChatGPT Instant — upstream exposes ChatGPT's default model only as the rolling
+    // `chat-latest` id, so the display name tracks whichever snapshot is current.
+    // Chat/vision only upstream.
+    id: "openai/chat-latest",
+    name: "ChatGPT Instant (GPT-5.5)",
+    version: "5.5",
+    inputPrice: 5,
+    outputPrice: 30,
+    contextWindow: 128e3,
+    maxOutput: 128e3,
     vision: true,
     toolCalling: true
   },
@@ -60200,6 +60366,21 @@ var BLOCKRUN_MODELS = [
     id: "openai/gpt-6-sol",
     name: "GPT-6 Sol",
     version: "6",
+    inputPrice: 2,
+    outputPrice: 10,
+    contextWindow: 105e4,
+    maxOutput: 128e3,
+    reasoning: true,
+    vision: true,
+    agentic: true,
+    toolCalling: true
+  },
+  {
+    // GPT-6.1 Sol (blockrun 2026-10-09): the refreshed Sol, same $2/$10 and envelope
+    // as gpt-6-sol; cached input is half of Sol's. Vision confirmed upstream.
+    id: "openai/gpt-6.1-sol",
+    name: "GPT-6.1 Sol",
+    version: "6.1",
     inputPrice: 2,
     outputPrice: 10,
     contextWindow: 105e4,
@@ -60242,6 +60423,20 @@ var BLOCKRUN_MODELS = [
     id: "google/gemini-3.6-flash",
     name: "Gemini 3.6 Flash",
     version: "3.6",
+    inputPrice: 0.75,
+    outputPrice: 3.75,
+    contextWindow: 1048576,
+    maxOutput: 65536,
+    reasoning: true,
+    vision: true,
+    toolCalling: true
+  },
+  {
+    // ⏰ PROMOTIONAL RATE: Google prices the 3.6/3.7/3.8 Flash band at 0.75/3.75
+    // through 2026-12-31, reverting to 1.50/7.50. Re-price with gemini-3.6-flash.
+    id: "google/gemini-3.8-flash",
+    name: "Gemini 3.8 Flash",
+    version: "3.8",
     inputPrice: 0.75,
     outputPrice: 3.75,
     contextWindow: 1048576,
@@ -60374,7 +60569,10 @@ var BLOCKRUN_MODELS = [
     maxOutput: 131072,
     reasoning: true,
     vision: true,
-    toolCalling: true
+    toolCalling: true,
+    // RETIRED: the gateways redirect it to deepseek/deepseek-v4.1-flash before pricing.
+    deprecated: true,
+    fallbackModel: "deepseek/deepseek-v4.1-flash"
   },
   {
     id: "xiaomi/mimo-v2.5-pro",
@@ -60385,7 +60583,46 @@ var BLOCKRUN_MODELS = [
     contextWindow: 1048576,
     maxOutput: 131072,
     reasoning: true,
+    toolCalling: true,
+    // RETIRED: the gateways redirect it to deepseek/deepseek-v4.1-flash before pricing.
+    deprecated: true,
+    fallbackModel: "deepseek/deepseek-v4.1-flash"
+  },
+  {
+    // 770B / 49B-active MoE. maxOutput is the smallest vendor ceiling in the routed
+    // pool. Verbose reasoner — a small max_tokens can return no content.
+    id: "tencent/hy4-preview",
+    name: "Tencent Hy4 Preview",
+    version: "hy4-preview",
+    inputPrice: 0.834,
+    outputPrice: 2.501,
+    contextWindow: 1048576,
+    maxOutput: 64e3,
+    reasoning: true
+  },
+  {
+    // ⏰ $0.68/$2.09 is a LAUNCH PROMO upstream (Mistral lists $1.36/$4.18).
+    // blockrun probed text, stream, tools (clean tool_calls) and image input.
+    id: "mistral/mistral-large-4",
+    name: "Mistral Large 4",
+    version: "large-4",
+    inputPrice: 0.68,
+    outputPrice: 2.09,
+    contextWindow: 524288,
+    maxOutput: 262144,
+    reasoning: true,
+    vision: true,
     toolCalling: true
+  },
+  {
+    // The PAID, far larger sibling of free/laguna-xs-2.1 (118B / 8B active).
+    id: "poolside/laguna-s-2.1",
+    name: "Poolside Laguna S 2.1",
+    version: "s-2.1",
+    inputPrice: 0.09,
+    outputPrice: 0.18,
+    contextWindow: 1048576,
+    maxOutput: 131072
   },
   {
     id: "moonshot/kimi-k3",
@@ -60411,6 +60648,42 @@ var BLOCKRUN_MODELS = [
     reasoning: true,
     agentic: true,
     toolCalling: true
+  },
+  {
+    // Qwen3.7 Plus/Flash (blockrun #329): the balanced and latency tiers under Max.
+    id: "qwen/qwen3.7-plus",
+    name: "Qwen3.7 Plus",
+    version: "3.7-plus",
+    inputPrice: 0.32,
+    outputPrice: 1.28,
+    contextWindow: 1e6,
+    maxOutput: 131072,
+    reasoning: true,
+    agentic: true,
+    toolCalling: true
+  },
+  {
+    id: "qwen/qwen3.7-flash",
+    name: "Qwen3.7 Flash",
+    version: "3.7-flash",
+    inputPrice: 0.03,
+    outputPrice: 0.13,
+    contextWindow: 1e6,
+    maxOutput: 65536,
+    reasoning: true,
+    toolCalling: true
+  },
+  {
+    // The 3.8 generation's flagship. Listed text-only, as on the gateway.
+    // toolCalling left opt-in: no structured tool_calls probe is recorded.
+    id: "qwen/qwen3.8-max",
+    name: "Qwen3.8 Max",
+    version: "3.8-max",
+    inputPrice: 2,
+    outputPrice: 6,
+    contextWindow: 1e6,
+    maxOutput: 131072,
+    reasoning: true
   },
   {
     // Alibaba's 3.8 generation: 125B MoE, one tier above the whole 3.7 line and
@@ -60439,7 +60712,11 @@ var BLOCKRUN_MODELS = [
     contextWindow: 262144,
     maxOutput: 128e3,
     reasoning: true,
-    toolCalling: true
+    toolCalling: true,
+    // RETIRED 2026-09-24: hidden on blockrun and redirected server-side to
+    // qwen/qwen3.7-flash. Entry kept so explicit pins stay routable; off the picker.
+    deprecated: true,
+    fallbackModel: "qwen/qwen3.7-flash"
   },
   {
     // The first DeepSeek SKU that takes images. BlockRun bills it at the V4
@@ -60455,6 +60732,9 @@ var BLOCKRUN_MODELS = [
     vision: true,
     toolCalling: true
   },
+  // EOL 2026-09-03: NVIDIA publishes 410 Gone with an end-of-life date for
+  // gpt-oss-120b. The gateway marks it available:false and redirects it to
+  // nvidia/nemotron-3-super-120b. Kept for pins; off the picker and every default.
   {
     id: "free/gpt-oss-120b",
     name: "[Free] GPT-OSS 120B",
@@ -60477,6 +60757,9 @@ var BLOCKRUN_MODELS = [
     // V4 Flash: 284B / 13B active MoE, 1M context. ~5x faster than V4 Pro.
     // Strong on chat/summarization (MMLU-Pro 86.2). Caveat: weaker factual
     // recall (SimpleQA 34% vs Pro's 58%) — pick V4 Pro for fact-heavy loops.
+    // RETIRED: 410 at NVIDIA 2026-08-12, and since 2026-10-20 the gateway
+    // answers 400 Unknown model for nvidia/deepseek-v4-flash (no redirect).
+    // Entry kept only so a direct pin is classified free; no alias targets it.
     id: "free/deepseek-v4-flash",
     name: "[Free] DeepSeek V4 Flash",
     version: "v4-flash",
@@ -60623,6 +60906,19 @@ var BLOCKRUN_MODELS = [
     // alive; the image path is not. Mirroring the catalog's claim here would
     // have routed image turns to it. See the nano-omni note above.
   },
+  {
+    // Meta Muse Glimmer 30B — free on NVIDIA as nvidia/muse-glimmer-30b. A reasoning
+    // model: a small max_tokens is spent in reasoning and returns empty content.
+    // Text only. Picker-listed, not in the FREE_MODELS auto-pick cascade.
+    id: "free/muse-glimmer-30b",
+    name: "[Free] Muse Glimmer 30B",
+    version: "30b",
+    inputPrice: 0,
+    outputPrice: 0,
+    contextWindow: 131072,
+    maxOutput: 16384,
+    reasoning: true
+  },
   // Z.AI GLM-5 Models
   {
     // Launch promo (flat $0.001/call) ended 2026-06-05 — backend now bills
@@ -60734,7 +61030,7 @@ function isReasoningModel(modelId) {
 // src/proxy.ts
 import { AsyncLocalStorage } from "async_hooks";
 import { createServer } from "http";
-import { finished, Readable } from "stream";
+import { finished, Readable as Readable2 } from "stream";
 import { pipeline } from "stream/promises";
 import { homedir as homedir8 } from "os";
 import { join as join9 } from "path";
@@ -76647,7 +76943,9 @@ function getStrategy(name) {
 var DEFAULT_ROUTING_CONFIG = {
   version: "2.0",
   classifier: {
-    llmModel: "google/gemini-2.5-flash",
+    // Gemini 2.5 Flash retired 2026-12-01; the gateways answer it with 3.5
+    // Flash-Lite, so the classifier names what actually runs.
+    llmModel: "google/gemini-3.5-flash-lite",
     llmMaxTokens: 10,
     llmTemperature: 0,
     promptTruncationChars: 500,
@@ -77671,10 +77969,24 @@ var DEFAULT_ROUTING_CONFIG = {
   },
   // Auto (balanced) tier configs - current default smart routing
   // Benchmark-tuned 2026-03-16: balancing quality (retention) + latency
+  //
+  // Retired rungs, 2026-12-11. Each id below was retired upstream and the
+  // gateways redirect it before pricing, so a chain that kept it reported one
+  // model while another answered. Each moves IN PLACE to the model the gateway
+  // serves for it; where that model already sits earlier in the same chain,
+  // the later copy is dropped (the order actually served is unchanged):
+  //  - google/gemini-2.5-flash -> google/gemini-3.5-flash-lite (2026-12-01;
+  //    text-only, so an image turn falls to the next vision-capable rung)
+  //  - google/gemini-2.5-pro -> google/gemini-3.8-flash (2026-12-01)
+  //  - openai/o4-mini (2026-10-23) and openai/o3 (2026-12-11) ->
+  //    openai/gpt-5.4-mini
+  //  - xiaomi/mimo-v2.5 -> deepseek/deepseek-v4.1-flash (2026-12-11, no
+  //    provider serves MiMo)
+  // The benchmark notes on moved rungs describe the old model and are dropped.
   tiers: {
     SIMPLE: {
-      primary: "google/gemini-2.5-flash",
-      // 1,238ms, IQ 20, 60% retention (best) — fast AND quality
+      primary: "google/gemini-3.5-flash-lite",
+      // $0.30/$2.50 — what the gateway serves for gemini-2.5-flash
       fallback: [
         "google/gemini-3-flash-preview",
         // 1,398ms, IQ 46 — smarter fallback
@@ -77702,8 +78014,8 @@ var DEFAULT_ROUTING_CONFIG = {
         // 1,398ms, IQ 46 — nearly same IQ, faster + cheaper
         "deepseek/deepseek-chat",
         // 1,431ms, IQ 32, 41% retention
-        "google/gemini-2.5-flash",
-        // 1,238ms, 60% retention
+        "google/gemini-3.5-flash-lite",
+        // gemini-2.5-flash's successor
         "google/gemini-3.1-flash-lite",
         // $0.25/$1.50, 1M context
         "google/gemini-2.5-flash-lite",
@@ -77720,14 +78032,14 @@ var DEFAULT_ROUTING_CONFIG = {
         // 1,398ms, IQ 46 — fast + smart
         "xai/grok-4.3",
         // $1.25/$2.5
-        "google/gemini-2.5-pro",
-        // 1,294ms
+        "google/gemini-3.8-flash",
+        // gemini-2.5-pro's successor ($0.75/$3.75)
         "anthropic/claude-sonnet-4.6",
         // 2,110ms, IQ 52 — quality fallback
         "deepseek/deepseek-chat",
         // 1,431ms, IQ 32
-        "google/gemini-2.5-flash",
-        // 1,238ms, IQ 20 — cheap last resort
+        "google/gemini-3.5-flash-lite",
+        // cheap last resort (gemini-2.5-flash's successor)
         "openai/gpt-5.5",
         // Newest OpenAI flagship — 1M+ ctx, native agent + computer use; benchmark TBD
         "openai/gpt-5.4"
@@ -77738,14 +78050,12 @@ var DEFAULT_ROUTING_CONFIG = {
       primary: "deepseek/deepseek-reasoner",
       // $0.14/$0.28
       fallback: [
-        "xiaomi/mimo-v2.5",
-        // $0.14/$0.28
+        "deepseek/deepseek-v4.1-flash",
+        // mimo-v2.5's successor
         "deepseek/deepseek-v4-pro",
         // V4 Pro flagship ($1.32/$3.96)
-        "openai/o4-mini",
-        // 2,328ms ($1.10/$4.40)
-        "openai/o3"
-        // 2,862ms
+        "openai/gpt-5.4-mini"
+        // o4-mini's and o3's successor ($0.75/$4.50)
       ]
     }
   },
@@ -77788,7 +78098,7 @@ var DEFAULT_ROUTING_CONFIG = {
         "google/gemini-2.5-flash-lite",
         // $0.10/$0.40
         "qwen/qwen3.8-flash",
-        "google/gemini-2.5-flash"
+        "google/gemini-3.5-flash-lite"
       ]
     },
     COMPLEX: {
@@ -77797,7 +78107,7 @@ var DEFAULT_ROUTING_CONFIG = {
       fallback: [
         "google/gemini-2.5-flash-lite",
         "xai/grok-4.3",
-        "google/gemini-2.5-flash",
+        "google/gemini-3.5-flash-lite",
         "deepseek/deepseek-chat"
       ]
     },
@@ -77805,7 +78115,8 @@ var DEFAULT_ROUTING_CONFIG = {
       primary: "deepseek/deepseek-reasoner",
       // $0.14/$0.28
       fallback: [
-        "xiaomi/mimo-v2.5",
+        "deepseek/deepseek-v4.1-flash",
+        // mimo-v2.5's successor
         "deepseek/deepseek-v4-pro"
         // V4 Pro flagship — $1.32/$3.96
       ]
@@ -77818,8 +78129,8 @@ var DEFAULT_ROUTING_CONFIG = {
       primary: "moonshot/kimi-k3",
       // $3/$15
       fallback: [
-        "google/gemini-2.5-flash",
-        // 60% retention, fast growth
+        "google/gemini-3.5-flash-lite",
+        // gemini-2.5-flash's successor
         "anthropic/claude-haiku-4.5",
         "google/gemini-2.5-flash-lite",
         "deepseek/deepseek-chat"
@@ -77831,9 +78142,10 @@ var DEFAULT_ROUTING_CONFIG = {
       fallback: [
         "moonshot/kimi-k3",
         // Moonshot flagship
-        "google/gemini-2.5-flash",
-        // 60% retention, good coding capability
-        "google/gemini-2.5-pro",
+        "google/gemini-3.5-flash-lite",
+        // gemini-2.5-flash's successor
+        "google/gemini-3.8-flash",
+        // gemini-2.5-pro's successor
         "xai/grok-4.3",
         "anthropic/claude-sonnet-4.6"
       ]
@@ -77873,10 +78185,8 @@ var DEFAULT_ROUTING_CONFIG = {
         "anthropic/claude-opus-4.7",
         "deepseek/deepseek-reasoner",
         // 1,454ms, cheap fast reasoning
-        "openai/o4-mini",
-        // 2,328ms ($1.10/$4.40)
-        "openai/o3"
-        // 2,862ms
+        "openai/gpt-5.4-mini"
+        // o4-mini's and o3's successor ($0.75/$4.50)
       ]
     }
   },
@@ -80692,6 +81002,11 @@ ${lines.join("\n")}`;
 };
 
 // src/local-guard.ts
+import { request as httpRequest } from "http";
+import { request as httpsRequest } from "https";
+import { lookup as dnsLookup } from "dns/promises";
+import { isIP } from "net";
+import { Readable } from "stream";
 import { closeSync as closeSync2, fstatSync as fstatSync2, openSync as openSync2, readSync as readSync2, realpathSync } from "fs";
 import { homedir as homedir7 } from "os";
 import { join as join8 } from "path";
@@ -80769,18 +81084,86 @@ function isBlockedSsrfHost(hostname) {
   }
   return false;
 }
+var systemResolver = (hostname) => dnsLookup(hostname, { all: true, verbatim: true });
+async function resolvePublicAddresses(hostname, resolve = systemResolver) {
+  const h = hostname.replace(/^\[/, "").replace(/\]$/, "");
+  const family = isIP(h);
+  const addrs = family ? [{ address: h, family }] : await resolve(h);
+  if (addrs.length === 0) throw new Error(`could not resolve ${hostname}`);
+  const blocked = addrs.find((a) => isBlockedSsrfHost(a.address));
+  if (blocked) {
+    throw new Error(
+      `refusing to fetch ${hostname}: it resolves to a private/loopback/metadata address (${blocked.address})`
+    );
+  }
+  return addrs;
+}
+function pinnedLookup(addrs) {
+  return (_hostname, options, callback) => {
+    if (options.all) {
+      callback(null, addrs);
+    } else {
+      callback(null, addrs[0].address, addrs[0].family);
+    }
+  };
+}
+var NULL_BODY_STATUSES = /* @__PURE__ */ new Set([101, 103, 204, 205, 304]);
+function pinnedFetch(url, addrs, init = {}) {
+  const method = (init.method ?? "GET").toUpperCase();
+  const body = init.body;
+  if (body != null && typeof body !== "string" && !(body instanceof Uint8Array)) {
+    return Promise.reject(new TypeError("pinnedFetch supports only string or byte bodies"));
+  }
+  const headers = Object.fromEntries(new Headers(init.headers));
+  const send = url.protocol === "https:" ? httpsRequest : httpRequest;
+  return new Promise((resolve, reject) => {
+    const req = send(
+      url,
+      { method, headers, lookup: pinnedLookup(addrs), signal: init.signal ?? void 0 },
+      (res) => {
+        const status = res.statusCode ?? 0;
+        if (status < 200 || status > 599) {
+          res.destroy();
+          reject(new Error(`unexpected HTTP status ${status} from ${url.host}`));
+          return;
+        }
+        const resHeaders = new Headers();
+        for (let i = 0; i + 1 < res.rawHeaders.length; i += 2) {
+          resHeaders.append(res.rawHeaders[i], res.rawHeaders[i + 1]);
+        }
+        const noBody = method === "HEAD" || NULL_BODY_STATUSES.has(status);
+        if (noBody) res.resume();
+        resolve(
+          new Response(noBody ? null : Readable.toWeb(res), {
+            status,
+            statusText: res.statusMessage,
+            headers: resHeaders
+          })
+        );
+      }
+    );
+    req.on("error", reject);
+    req.end(body ?? void 0);
+  });
+}
 async function ssrfSafeFetch(url, init = {}, maxHops = 5) {
-  const { allowPrivate, ...fetchInit } = init;
+  const { allowPrivate, viaUpstreamProxy, resolve, ...fetchInit } = init;
   let current = url;
   for (let hop = 0; hop <= maxHops; hop++) {
     const u = new URL(current);
     if (u.protocol !== "http:" && u.protocol !== "https:") {
       throw new Error(`refusing to fetch non-http(s) URL (${u.protocol})`);
     }
-    if (!allowPrivate && isBlockedSsrfHost(u.hostname)) {
-      throw new Error(`refusing to fetch a private/loopback/metadata address: ${u.hostname}`);
+    let res;
+    if (allowPrivate) {
+      res = await fetch(current, { ...fetchInit, redirect: "manual" });
+    } else {
+      if (isBlockedSsrfHost(u.hostname)) {
+        throw new Error(`refusing to fetch a private/loopback/metadata address: ${u.hostname}`);
+      }
+      const addrs = await resolvePublicAddresses(u.hostname, resolve);
+      res = viaUpstreamProxy ? await fetch(current, { ...fetchInit, redirect: "manual" }) : await pinnedFetch(u, addrs, fetchInit);
     }
-    const res = await fetch(current, { ...fetchInit, redirect: "manual" });
     if (res.status >= 300 && res.status < 400) {
       const loc = res.headers.get("location");
       if (!loc) return res;
@@ -81710,12 +82093,23 @@ var IMAGE_PRICING = {
   },
   "bytedance/seedream-5-pro": { default: 0.045 },
   "google/nano-banana": { default: 0.05 },
+  "google/nano-banana-2": { default: 0.09 },
   "google/nano-banana-pro": {
     default: 0.1,
     sizes: { "1024x1024": 0.1, "2048x2048": 0.1, "4096x4096": 0.15 }
   },
   "xai/grok-imagine-image": { default: 0.02, sizes: { "1024x1024": 0.02 } },
-  "xai/grok-imagine-image-pro": { default: 0.07, sizes: { "1024x1024": 0.07 } },
+  "xai/grok-imagine-image-2.0": { default: 0.04, sizes: { "1024x1024": 0.04 } },
+  "xai/grok-imagine-image-pro": { default: 0.05, sizes: { "1024x1024": 0.05 } },
+  // GPT Image 2.5 Flare / Sunburst — same rate card on the gateway.
+  "openai/gpt-image-2.5-flare": {
+    default: 0.28,
+    sizes: { "1024x1024": 0.28, "1536x1024": 0.56, "1024x1536": 0.56 }
+  },
+  "openai/gpt-image-2.5-sunburst": {
+    default: 0.28,
+    sizes: { "1024x1024": 0.28, "1536x1024": 0.56, "1024x1536": 0.56 }
+  },
   "zai/cogview-4": {
     default: 0.015,
     sizes: {
@@ -81730,9 +82124,16 @@ var IMAGE_PRICING = {
 };
 var VIDEO_PRICING = {
   "xai/grok-imagine-video": { pricePerSecond: 0.05, defaultDurationSeconds: 8 },
-  "bytedance/seedance-1.5-pro": { pricePerSecond: 0.03, defaultDurationSeconds: 5 },
-  "bytedance/seedance-2.0-fast": { pricePerSecond: 0.15, defaultDurationSeconds: 5 },
-  "bytedance/seedance-2.0": { pricePerSecond: 0.3, defaultDurationSeconds: 5 }
+  "xai/grok-imagine-video-1.5": { pricePerSecond: 0.08, defaultDurationSeconds: 8 },
+  // Seedance rates re-synced 2026-10-20 from the gateway's VIDEO_MODELS (the
+  // family was repriced; these three still carried pre-reprice numbers).
+  "bytedance/seedance-1.5-pro": { pricePerSecond: 0.07, defaultDurationSeconds: 5 },
+  "bytedance/seedance-2.0-fast": { pricePerSecond: 0.165, defaultDurationSeconds: 5 },
+  "bytedance/seedance-2.0": { pricePerSecond: 0.227, defaultDurationSeconds: 5 },
+  "bytedance/seedance-2.0-mini": { pricePerSecond: 0.0797, defaultDurationSeconds: 5 },
+  "bytedance/seedance-2.5": { pricePerSecond: 0.315, defaultDurationSeconds: 5 },
+  // Sora 2 via Azure AI Foundry — flat $0.10/s; 4, 8 or 12 seconds only.
+  "azure/sora-2": { pricePerSecond: 0.1, defaultDurationSeconds: 4 }
 };
 function estimateVideoCost(model, durationSeconds) {
   const p = VIDEO_PRICING[model];
@@ -81782,7 +82183,7 @@ async function proxyPaidApiRequest(req, res, apiBase, payFetch, getActualPayment
   if (accountPassthrough) {
     if (upstream.body) {
       await pipeline(
-        Readable.fromWeb(upstream.body),
+        Readable2.fromWeb(upstream.body),
         res
       );
     } else res.end();
@@ -82327,7 +82728,8 @@ async function startProxy(options) {
             if (val.startsWith("data:")) {
             } else if (val.startsWith("https://") || val.startsWith("http://")) {
               const imgResp = await ssrfSafeFetch(val, {
-                allowPrivate: process.env.CLAWROUTER_ALLOW_PRIVATE_FETCH === "1"
+                allowPrivate: process.env.CLAWROUTER_ALLOW_PRIVATE_FETCH === "1",
+                viaUpstreamProxy: Boolean(upstreamProxy)
               });
               if (!imgResp.ok)
                 throw new Error(`Failed to download ${field} from ${val}: HTTP ${imgResp.status}`);
@@ -83156,10 +83558,15 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
             "gpt-image-2": "openai/gpt-image-2",
             banana: "google/nano-banana",
             "nano-banana": "google/nano-banana",
+            "banana-2": "google/nano-banana-2",
+            "nano-banana-2": "google/nano-banana-2",
             "banana-pro": "google/nano-banana-pro",
             "nano-banana-pro": "google/nano-banana-pro",
+            "gpt-image-2.5-flare": "openai/gpt-image-2.5-flare",
+            "gpt-image-2.5-sunburst": "openai/gpt-image-2.5-sunburst",
             grok: "xai/grok-imagine-image",
             "grok-imagine": "xai/grok-imagine-image",
+            "grok-imagine-2": "xai/grok-imagine-image-2.0",
             "grok-imagine-pro": "xai/grok-imagine-image-pro",
             seedream: "bytedance/seedream-5-pro",
             cogview: "zai/cogview-4"
@@ -85190,35 +85597,36 @@ var top_models_default = [
   "anthropic/claude-sonnet-5.5",
   "anthropic/claude-sonnet-5",
   "anthropic/claude-sonnet-4.6",
+  "anthropic/claude-sonnet-4.5",
   "anthropic/claude-haiku-4.5",
   "anthropic/claude-opus-4.5",
   "openai/gpt-6-astra",
   "openai/gpt-6-sol",
+  "openai/gpt-6.1-sol",
   "openai/gpt-6-luna",
   "openai/gpt-5.6-terra",
   "openai/gpt-5.6-sol",
   "openai/gpt-5.6-luna",
+  "openai/gpt-5.6-terra-pro",
+  "openai/gpt-5.6-sol-pro",
+  "openai/gpt-5.6-luna-pro",
   "openai/gpt-5.5",
   "openai/gpt-5.5-pro",
+  "openai/chat-latest",
   "openai/gpt-5.4-pro",
   "openai/gpt-5.4",
   "openai/gpt-5.4-mini",
   "openai/gpt-5.4-nano",
   "openai/gpt-5.1",
   "openai/gpt-5.3-codex",
-  "openai/gpt-5-mini",
   "openai/gpt-4o",
   "openai/gpt-4o-mini",
-  "openai/o3",
-  "openai/o4-mini",
   "google/gemini-3.1-pro",
+  "google/gemini-3.8-flash",
   "google/gemini-3.6-flash",
-  "google/gemini-3.5-flash",
   "google/gemini-3.5-flash-lite",
   "google/gemini-3.1-flash-lite",
   "google/gemini-3-flash-preview",
-  "google/gemini-2.5-pro",
-  "google/gemini-2.5-flash",
   "google/gemini-2.5-flash-lite",
   "xai/grok-4.7",
   "xai/grok-4.6",
@@ -85231,15 +85639,20 @@ var top_models_default = [
   "zai/glm-5.1",
   "zai/glm-5-turbo",
   "zai/glm-5",
-  "xiaomi/mimo-v2.5",
-  "xiaomi/mimo-v2.5-pro",
+  "tencent/hy4-preview",
+  "mistral/mistral-large-4",
+  "poolside/laguna-s-2.1",
   "minimax/minimax-m3",
   "minimax/minimax-m2.7",
   "moonshot/kimi-k3",
   "qwen/qwen3.7-max",
+  "qwen/qwen3.8-max",
+  "qwen/qwen3.7-plus",
+  "qwen/qwen3.7-flash",
   "qwen/qwen3.8-flash",
   "deepseek/deepseek-v4-flash-vision-exp",
   "deepseek/deepseek-v4-pro",
+  "deepseek/deepseek-v4.1-flash",
   "deepseek/deepseek-chat",
   "deepseek/deepseek-reasoner",
   "free/nemotron-3.5-lightning",
@@ -85247,7 +85660,8 @@ var top_models_default = [
   "free/north-mini-code",
   "free/nemotron-3-nano-omni-30b-a3b-reasoning",
   "free/nemotron-3-ultra-550b",
-  "free/llama-3.2-11b-vision"
+  "free/llama-3.2-11b-vision",
+  "free/muse-glimmer-30b"
 ];
 
 // src/top-models.ts
@@ -86985,13 +87399,21 @@ function buildImageGenerationProvider() {
     id: "blockrun",
     label: "BlockRun",
     defaultModel: "google/nano-banana",
+    // Must stay in sync with IMAGE_PRICING (proxy.ts) and the gateway catalog:
+    // OpenClaw sends the picked id straight to /v1/images/generations with no
+    // alias resolution, so a retired id here is a guaranteed upstream 400.
+    // dall-e-3 (delisted 2026-05-25) and flux-1.1-pro (no gateway entry) are gone.
     models: [
       "google/nano-banana",
+      "google/nano-banana-2",
       "google/nano-banana-pro",
       "openai/gpt-image-1",
-      "openai/dall-e-3",
-      "black-forest/flux-1.1-pro",
+      "openai/gpt-image-2",
+      "openai/gpt-image-2.5-flare",
+      "openai/gpt-image-2.5-sunburst",
+      "bytedance/seedream-5-pro",
       "xai/grok-imagine-image",
+      "xai/grok-imagine-image-2.0",
       "xai/grok-imagine-image-pro",
       "zai/cogview-4"
     ],
@@ -87063,7 +87485,9 @@ function buildMusicGenerationProvider() {
     id: "blockrun",
     label: "BlockRun",
     defaultModel: "minimax/music-2.5+",
-    models: ["minimax/music-2.5+", "minimax/music-2.5"],
+    // minimax/music-2.5 left the gateway catalog (remapped server-side to
+    // music-2.5+), so the picker offers only the model that is served.
+    models: ["minimax/music-2.5+"],
     capabilities: {
       maxTracks: 1,
       maxDurationSeconds: 240,
@@ -87131,9 +87555,15 @@ function buildVideoGenerationProvider() {
     defaultModel: "xai/grok-imagine-video",
     models: [
       "xai/grok-imagine-video",
+      "xai/grok-imagine-video-1.5",
       "bytedance/seedance-1.5-pro",
       "bytedance/seedance-2.0-fast",
-      "bytedance/seedance-2.0"
+      "bytedance/seedance-2.0",
+      "bytedance/seedance-2.0-mini",
+      "bytedance/seedance-2.5"
+      // azure/sora-2 is priced in VIDEO_PRICING but NOT listed here: the gateway
+      // accepts only 4, 8 or 12 seconds for it, and this provider advertises
+      // 5/8/10 — two of the three would be refused.
     ],
     capabilities: {
       maxVideos: 1,
@@ -87624,7 +88054,7 @@ var plugin = {
         const parsed = parseGenArgs(ctx.args ?? "");
         if (!parsed.prompt) {
           return {
-            text: "Usage: `/imagegen <prompt> [--model=<alias>] [--size=1024x1024] [--n=1]`\n\nAliases: `nano-banana` (default), `banana-pro`, `dalle`, `gpt-image`, `flux`, `grok-imagine`, `grok-imagine-pro`, `cogview`."
+            text: "Usage: `/imagegen <prompt> [--model=<alias>] [--size=1024x1024] [--n=1]`\n\nAliases: `nano-banana` (default), `banana-2`, `banana-pro`, `gpt-image`, `gpt-image-2`, `seedream`, `grok-imagine`, `grok-imagine-2`, `grok-imagine-pro`, `cogview`."
           };
         }
         const model = resolveModelAlias(parsed.model ?? "nano-banana");
@@ -87677,7 +88107,7 @@ ${errText}`
         const parsed = parseGenArgs(ctx.args ?? "");
         if (!parsed.prompt) {
           return {
-            text: "Usage: `/videogen <prompt> [--model=<alias>] [--duration=5|8|10]`\n\nAliases: `seedance` (1.5-pro, default \u2014 cheapest), `seedance-2-fast`, `seedance-2`, `grok-video`.\n\n\u23F1\uFE0F  Generation takes 60\u2013180 seconds. Payment settles only on success."
+            text: "Usage: `/videogen <prompt> [--model=<alias>] [--duration=5|8|10]`\n\nAliases: `seedance` (1.5-pro, default \u2014 cheapest), `seedance-2-fast`, `seedance-2`, `seedance-2-mini`, `seedance-2.5`, `grok-video`, `grok-video-1.5`.\n\n\u23F1\uFE0F  Generation takes 60\u2013180 seconds. Payment settles only on success."
           };
         }
         const model = resolveModelAlias(parsed.model ?? "seedance");
