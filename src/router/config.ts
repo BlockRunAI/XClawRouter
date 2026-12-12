@@ -13,7 +13,9 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
   version: "2.0",
 
   classifier: {
-    llmModel: "google/gemini-2.5-flash",
+    // Gemini 2.5 Flash retired 2026-12-01; the gateways answer it with 3.5
+    // Flash-Lite, so the classifier names what actually runs.
+    llmModel: "google/gemini-3.5-flash-lite",
     llmMaxTokens: 10,
     llmTemperature: 0,
     promptTruncationChars: 500,
@@ -1040,9 +1042,23 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
 
   // Auto (balanced) tier configs - current default smart routing
   // Benchmark-tuned 2026-03-16: balancing quality (retention) + latency
+  //
+  // Retired rungs, 2026-12-11. Each id below was retired upstream and the
+  // gateways redirect it before pricing, so a chain that kept it reported one
+  // model while another answered. Each moves IN PLACE to the model the gateway
+  // serves for it; where that model already sits earlier in the same chain,
+  // the later copy is dropped (the order actually served is unchanged):
+  //  - google/gemini-2.5-flash -> google/gemini-3.5-flash-lite (2026-12-01;
+  //    text-only, so an image turn falls to the next vision-capable rung)
+  //  - google/gemini-2.5-pro -> google/gemini-3.8-flash (2026-12-01)
+  //  - openai/o4-mini (2026-10-23) and openai/o3 (2026-12-11) ->
+  //    openai/gpt-5.4-mini
+  //  - xiaomi/mimo-v2.5 -> deepseek/deepseek-v4.1-flash (2026-12-11, no
+  //    provider serves MiMo)
+  // The benchmark notes on moved rungs describe the old model and are dropped.
   tiers: {
     SIMPLE: {
-      primary: "google/gemini-2.5-flash", // 1,238ms, IQ 20, 60% retention (best) — fast AND quality
+      primary: "google/gemini-3.5-flash-lite", // $0.30/$2.50 — what the gateway serves for gemini-2.5-flash
       fallback: [
         "google/gemini-3-flash-preview", // 1,398ms, IQ 46 — smarter fallback
         "deepseek/deepseek-chat", // 1,431ms, IQ 32, 41% retention
@@ -1059,7 +1075,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
       fallback: [
         "google/gemini-3-flash-preview", // 1,398ms, IQ 46 — nearly same IQ, faster + cheaper
         "deepseek/deepseek-chat", // 1,431ms, IQ 32, 41% retention
-        "google/gemini-2.5-flash", // 1,238ms, 60% retention
+        "google/gemini-3.5-flash-lite", // gemini-2.5-flash's successor
         "google/gemini-3.1-flash-lite", // $0.25/$1.50, 1M context
         "google/gemini-2.5-flash-lite", // 1,353ms, $0.10/$0.40
         "zai/glm-5.3-flash", // 1,244ms, fast fallback
@@ -1070,10 +1086,10 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
       fallback: [
         "google/gemini-3-flash-preview", // 1,398ms, IQ 46 — fast + smart
         "xai/grok-4.3", // $1.25/$2.5
-        "google/gemini-2.5-pro", // 1,294ms
+        "google/gemini-3.8-flash", // gemini-2.5-pro's successor ($0.75/$3.75)
         "anthropic/claude-sonnet-4.6", // 2,110ms, IQ 52 — quality fallback
         "deepseek/deepseek-chat", // 1,431ms, IQ 32
-        "google/gemini-2.5-flash", // 1,238ms, IQ 20 — cheap last resort
+        "google/gemini-3.5-flash-lite", // cheap last resort (gemini-2.5-flash's successor)
         "openai/gpt-5.5", // Newest OpenAI flagship — 1M+ ctx, native agent + computer use; benchmark TBD
         "openai/gpt-5.4", // 6,213ms, IQ 57 — previous flagship, benchmarked
       ],
@@ -1081,10 +1097,9 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
     REASONING: {
       primary: "deepseek/deepseek-reasoner", // $0.14/$0.28
       fallback: [
-        "xiaomi/mimo-v2.5", // $0.14/$0.28
+        "deepseek/deepseek-v4.1-flash", // mimo-v2.5's successor
         "deepseek/deepseek-v4-pro", // V4 Pro flagship ($1.32/$3.96)
-        "openai/o4-mini", // 2,328ms ($1.10/$4.40)
-        "openai/o3", // 2,862ms
+        "openai/gpt-5.4-mini", // o4-mini's and o3's successor ($0.75/$4.50)
       ],
     },
   },
@@ -1119,7 +1134,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
         "openai/gpt-5.4-nano", // $0.20/$1.25
         "google/gemini-2.5-flash-lite", // $0.10/$0.40
         "qwen/qwen3.8-flash",
-        "google/gemini-2.5-flash",
+        "google/gemini-3.5-flash-lite",
       ],
     },
     COMPLEX: {
@@ -1127,14 +1142,14 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
       fallback: [
         "google/gemini-2.5-flash-lite",
         "xai/grok-4.3",
-        "google/gemini-2.5-flash",
+        "google/gemini-3.5-flash-lite",
         "deepseek/deepseek-chat",
       ],
     },
     REASONING: {
       primary: "deepseek/deepseek-reasoner", // $0.14/$0.28
       fallback: [
-        "xiaomi/mimo-v2.5",
+        "deepseek/deepseek-v4.1-flash", // mimo-v2.5's successor
         "deepseek/deepseek-v4-pro", // V4 Pro flagship — $1.32/$3.96
       ],
     },
@@ -1146,7 +1161,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
     SIMPLE: {
       primary: "moonshot/kimi-k3", // $3/$15
       fallback: [
-        "google/gemini-2.5-flash", // 60% retention, fast growth
+        "google/gemini-3.5-flash-lite", // gemini-2.5-flash's successor
         "anthropic/claude-haiku-4.5",
         "google/gemini-2.5-flash-lite",
         "deepseek/deepseek-chat",
@@ -1156,8 +1171,8 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
       primary: "openai/gpt-5.3-codex", // $1.75/$14 - 400K context, 128K output, replaces 5.2
       fallback: [
         "moonshot/kimi-k3", // Moonshot flagship
-        "google/gemini-2.5-flash", // 60% retention, good coding capability
-        "google/gemini-2.5-pro",
+        "google/gemini-3.5-flash-lite", // gemini-2.5-flash's successor
+        "google/gemini-3.8-flash", // gemini-2.5-pro's successor
         "xai/grok-4.3",
         "anthropic/claude-sonnet-4.6",
       ],
@@ -1186,8 +1201,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
         "anthropic/claude-opus-4.8", // Flagship Opus w/ adaptive thinking
         "anthropic/claude-opus-4.7",
         "deepseek/deepseek-reasoner", // 1,454ms, cheap fast reasoning
-        "openai/o4-mini", // 2,328ms ($1.10/$4.40)
-        "openai/o3", // 2,862ms
+        "openai/gpt-5.4-mini", // o4-mini's and o3's successor ($0.75/$4.50)
       ],
     },
   },
