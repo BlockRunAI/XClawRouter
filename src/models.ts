@@ -63,11 +63,13 @@ export const MODEL_ALIASES: Record<string, string> = {
   "gpt-5-nano": "openai/gpt-5.4-nano",
   codex: "openai/gpt-5.3-codex",
   mini: "openai/gpt-4o-mini",
-  o1: "openai/o1",
-  // o1-mini delisted by OpenAI 2026-06-06 — mirror the gateway redirect.
-  "openai/o1-mini": "openai/o4-mini",
-  "o1-mini": "openai/o4-mini",
-  o3: "openai/o3",
+  // The o-series is retired (o1, o1-mini, o3-mini, o4-mini 2026-10-23; o3
+  // 2026-12-11). The gateways redirect every one to gpt-5.4-mini, so the
+  // shorthands follow the redirect instead of chaining through it.
+  o1: "openai/gpt-5.4-mini",
+  "openai/o1-mini": "openai/gpt-5.4-mini",
+  "o1-mini": "openai/gpt-5.4-mini",
+  o3: "openai/gpt-5.4-mini",
   // OpenAI Codex prefix aliases (OpenClaw v2026.4.5 openai-codex/ model ID format)
   "openai-codex/gpt-5.4-mini": "openai/gpt-5.4-mini",
   "gpt-5.4-mini": "openai/gpt-5.4-mini",
@@ -101,11 +103,15 @@ export const MODEL_ALIASES: Record<string, string> = {
   // redirect to its successor so pinned callers land on 3.1-pro, not an error.
   "google/gemini-3-pro-preview": "google/gemini-3.1-pro",
   "gemini-3-pro-preview": "google/gemini-3.1-pro",
-  gemini: "google/gemini-2.5-pro",
-  flash: "google/gemini-2.5-flash",
+  // Google retired Gemini 2.5 on 2026-12-01: the gateways answer 2.5 Pro with
+  // gemini-3.8-flash and 2.5 Flash with gemini-3.5-flash-lite (text-only), so
+  // the bare shorthands follow the redirect.
+  gemini: "google/gemini-3.8-flash",
+  flash: "google/gemini-3.5-flash-lite",
   "gemini-3.1-pro-preview": "google/gemini-3.1-pro",
   "google/gemini-3.1-pro-preview": "google/gemini-3.1-pro",
-  "gemini-3.5-flash": "google/gemini-3.5-flash",
+  // Retired 2026-11-24; the gateways serve it as gemini-3.6-flash.
+  "gemini-3.5-flash": "google/gemini-3.6-flash",
   "gemini-3.1-flash-lite": "google/gemini-3.1-flash-lite",
   "gemini-2.5-flash-lite": "google/gemini-2.5-flash-lite",
 
@@ -411,6 +417,9 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     contextWindow: 200000,
     maxOutput: 128000,
     toolCalling: true,
+    // RETIRED: the gateways redirect it to openai/gpt-5.6-luna before pricing.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.6-luna",
   },
   {
     id: "openai/gpt-5-nano",
@@ -598,6 +607,9 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     maxOutput: 100000,
     reasoning: true,
     toolCalling: true,
+    // RETIRED: the gateways redirect it to openai/gpt-5.4-mini before pricing.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.4-mini",
   },
   {
     id: "openai/o1-mini",
@@ -609,6 +621,9 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     maxOutput: 65536,
     reasoning: true,
     toolCalling: true,
+    // RETIRED: the gateways redirect it to openai/gpt-5.4-mini before pricing.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.4-mini",
   },
   {
     id: "openai/o3",
@@ -620,6 +635,9 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     maxOutput: 100000,
     reasoning: true,
     toolCalling: true,
+    // RETIRED: the gateways redirect it to openai/gpt-5.4-mini before pricing.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.4-mini",
   },
   {
     id: "openai/o3-mini",
@@ -631,6 +649,9 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     maxOutput: 100000,
     reasoning: true,
     toolCalling: true,
+    // RETIRED: the gateways redirect it to openai/gpt-5.4-mini before pricing.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.4-mini",
   },
   {
     id: "openai/o4-mini",
@@ -642,6 +663,9 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     maxOutput: 100000,
     reasoning: true,
     toolCalling: true,
+    // RETIRED: the gateways redirect it to openai/gpt-5.4-mini before pricing.
+    deprecated: true,
+    fallbackModel: "openai/gpt-5.4-mini",
   },
 
   // Anthropic - all Claude models excel at agentic workflows
@@ -777,6 +801,9 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     reasoning: true,
     vision: true,
     toolCalling: true,
+    // RETIRED: the gateways redirect it to google/gemini-3.6-flash before pricing.
+    deprecated: true,
+    fallbackModel: "google/gemini-3.6-flash",
   },
   {
     id: "google/gemini-3-flash-preview",
@@ -799,6 +826,9 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     reasoning: true,
     vision: true,
     toolCalling: true,
+    // RETIRED: the gateways redirect it to google/gemini-3.8-flash before pricing.
+    deprecated: true,
+    fallbackModel: "google/gemini-3.8-flash",
   },
   {
     id: "google/gemini-2.5-flash",
@@ -810,6 +840,9 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     maxOutput: 65536,
     vision: true,
     toolCalling: true,
+    // RETIRED: the gateways redirect it to google/gemini-3.5-flash-lite before pricing.
+    deprecated: true,
+    fallbackModel: "google/gemini-3.5-flash-lite",
   },
   {
     id: "google/gemini-2.5-flash-lite",
@@ -1569,6 +1602,9 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     reasoning: true,
     vision: true,
     toolCalling: true,
+    // RETIRED: the gateways redirect it to deepseek/deepseek-v4.1-flash before pricing.
+    deprecated: true,
+    fallbackModel: "deepseek/deepseek-v4.1-flash",
   },
   {
     id: "xiaomi/mimo-v2.5-pro",
@@ -1580,6 +1616,9 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     maxOutput: 131072,
     reasoning: true,
     toolCalling: true,
+    // RETIRED: the gateways redirect it to deepseek/deepseek-v4.1-flash before pricing.
+    deprecated: true,
+    fallbackModel: "deepseek/deepseek-v4.1-flash",
   },
   {
     // 770B / 49B-active MoE. maxOutput is the smallest vendor ceiling in the routed
