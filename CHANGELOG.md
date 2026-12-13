@@ -8,7 +8,9 @@ All notable changes to XClawRouter.
 
 Claude Haiku 5.5 and Kimi K3.1 Pro take over their predecessors' routing slots.
 Both are live on Base and Solana with tool calling and vision, so each moves in
-place into every slot the older model held.
+place into every slot the older model held. This release also syncs the DeepSeek
+V4.1 Flash and GPT-5.6 Sol prices with the gateways and fixes the routing and
+alias docs.
 
 - **Kimi K3.1 Pro** (`moonshot/kimi-k3.1-pro`), Moonshot's new flagship, replaces `moonshot/kimi-k3` everywhere it was routed: it is now the primary for AUTO MEDIUM, PREMIUM SIMPLE and AGENTIC MEDIUM, and the Kimi fallback in AUTO SIMPLE, PREMIUM MEDIUM, PREMIUM COMPLEX, AGENTIC SIMPLE and AGENTIC COMPLEX. It costs $2/$10 per 1M (K3 was $3/$15), with 1M context, 64K output, vision, reasoning and tool calling. K3 has left the gateways' model listing.
 - **Claude Haiku 5.5** (`anthropic/claude-haiku-5.5`) replaces `anthropic/claude-haiku-4.5` in the PREMIUM SIMPLE, AGENTIC SIMPLE and AGENTIC MEDIUM fallback chains. It costs $0.10/$0.50 per 1M (the whole request is $0.50/$2.50 above 100K input; Haiku 4.5 is $1/$5), with 1M context, 128K output, vision, adaptive thinking and tool calling.
@@ -16,6 +18,10 @@ place into every slot the older model held.
 - **`kimi`, `moonshot` and `kimi-k2` now mean `moonshot/kimi-k3.1-pro`**, as the bare Kimi shorthands follow the current flagship. New pins: `kimi-k3.1-pro`, `kimi-k3.1`, `kimi-k3` (the previous flagship) and `anthropic/claude-haiku-5-5`.
 - **Haiku 4.5 and Kimi K3 still work when pinned.** Both stay in the registry and on the picker, and both gateways still serve them. The `haiku` shorthand still means Haiku 4.5, like `sonnet` and `opus`, which stay on the 4.x models.
 - Kimi K3.1 Pro Fast (`moonshot/kimi-k3.1-pro-fast`) is left out because the gateway does not advertise tool calling for it.
+- **DeepSeek V4.1 Flash prices follow the gateway's promotional $0.093/$0.186 per 1M** (since 2026-12-07; it was $0.14/$0.28). This covers `deepseek/deepseek-chat`, `deepseek/deepseek-reasoner` and `deepseek/deepseek-v4.1-flash`, so cost estimates for these models, including the eco and auto REASONING primary (`deepseek-reasoner`), are no longer about 50% too high.
+- **GPT-5.6 Sol and Sol Pro are priced at $5/$30 again** (OpenAI's list rate, back on the gateways since 2026-12-08; it was $4/$20).
+- **`docs/routing-profiles.md` lists the primaries the router actually uses, at live prices.** Before this, it still named `free/gpt-oss-120b` (eco SIMPLE), `google/gemini-2.5-flash` (auto SIMPLE) and `xai/grok-4-1-fast-reasoning` (eco and auto REASONING). A new test, `routing-profiles-doc.test.ts`, fails when the doc and `src/router/config.ts` disagree.
+- **The alias list in `docs/features.md` matches the code.** It had advertised `br-opus` and `br-haiku`, which do not exist (use `opus` and `haiku`), and old targets for `free`, `gpt5`, `gemini`, `flash`, `grok` and `grok-fast`.
 - The README tier and model tables, the skill, `docs/features.md` and `docs/routing-profiles.md` now name the new models.
 
 ---
