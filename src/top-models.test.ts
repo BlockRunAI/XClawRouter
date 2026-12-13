@@ -99,7 +99,8 @@ describe("TOP_MODELS", () => {
       "xai/grok-4.5",
       "xai/grok-4.6",
       "xai/grok-4.7",
-      "moonshot/kimi-k3",
+      "moonshot/kimi-k3.1-pro",
+      "anthropic/claude-haiku-5.5",
       "zai/glm-5.3",
     ]) {
       expect(TOP_MODELS).toContain(id);

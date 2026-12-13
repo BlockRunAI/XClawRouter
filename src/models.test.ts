@@ -58,7 +58,8 @@ describe("2026-10-20 live catalog sync", () => {
   // Rates, context and max output from blockrun.ai/api/v1/models on 2026-10-20.
   const added: Array<[string, number, number, number, number]> = [
     ["openai/gpt-6.1-sol", 2, 10, 1_050_000, 128_000],
-    ["openai/gpt-5.6-sol-pro", 4, 20, 1_050_000, 128_000],
+    // 2026-12-08: back at OpenAI's $5/$30 list rate (was $4/$20; blockrun #1265, CAT-059).
+    ["openai/gpt-5.6-sol-pro", 5, 30, 1_050_000, 128_000],
     ["openai/gpt-5.6-terra-pro", 2, 12, 1_050_000, 128_000],
     ["openai/gpt-5.6-luna-pro", 0.2, 1.2, 1_050_000, 128_000],
     ["openai/chat-latest", 5, 30, 128_000, 128_000],
@@ -166,9 +167,10 @@ describe("2026-10-20 live catalog sync", () => {
 
 describe("DeepSeek V4.1 Flash (2026-10-20)", () => {
   it("carries the paid id at the gateway's rate and pins it explicitly", () => {
+    // 2026-12-07: promotional $0.093/$0.186 (was $0.14/$0.28; blockrun #1260, CAT-116).
     expect(BLOCKRUN_MODELS.find((m) => m.id === "deepseek/deepseek-v4.1-flash")).toMatchObject({
-      inputPrice: 0.14,
-      outputPrice: 0.28,
+      inputPrice: 0.093,
+      outputPrice: 0.186,
       contextWindow: 1_048_576,
       maxOutput: 65_536,
     });
@@ -227,6 +229,137 @@ describe("GPT-6.3 Astra (2026-12-11)", () => {
     // Eco stays cheap: the $8/$40 flagship never enters it.
     for (const config of Object.values(DEFAULT_ROUTING_CONFIG.ecoTiers ?? {})) {
       expect([config.primary, ...config.fallback]).not.toContain(ID);
+    }
+  });
+});
+
+describe("Haiku 5.5 and Kimi K3.1 Pro take their predecessors' routing slots (2026-12-12)", () => {
+  const HAIKU = "anthropic/claude-haiku-5.5";
+  const KIMI = "moonshot/kimi-k3.1-pro";
+  const OLD_HAIKU = "anthropic/claude-haiku-4.5";
+  const OLD_KIMI = "moonshot/kimi-k3";
+  const SETS = ["tiers", "ecoTiers", "premiumTiers", "agenticTiers"] as const;
+
+  function chain(set: (typeof SETS)[number], tier: "SIMPLE" | "MEDIUM" | "COMPLEX" | "REASONING") {
+    const config = DEFAULT_ROUTING_CONFIG[set]?.[tier];
+    expect(config, `${set}.${tier}`).toBeDefined();
+    return [config!.primary, ...config!.fallback];
+  }
+
+  it("carries both successors at the gateways' rate, window and capabilities", () => {
+    // blockrun.ai and sol.blockrun.ai /api/v1/models on 2026-12-12.
+    expect(BLOCKRUN_MODELS.find((m) => m.id === HAIKU)).toMatchObject({
+      name: "Claude Haiku 5.5",
+      inputPrice: 0.1,
+      outputPrice: 0.5,
+      contextWindow: 1_000_000,
+      maxOutput: 128_000,
+      reasoning: true,
+      vision: true,
+      toolCalling: true,
+    });
+    expect(BLOCKRUN_MODELS.find((m) => m.id === KIMI)).toMatchObject({
+      name: "Kimi K3.1 Pro",
+      inputPrice: 2,
+      outputPrice: 10,
+      contextWindow: 1_048_576,
+      maxOutput: 65_536,
+      reasoning: true,
+      vision: true,
+      toolCalling: true,
+    });
+    for (const id of [HAIKU, KIMI]) {
+      const m = BLOCKRUN_MODELS.find((x) => x.id === id);
+      expect(m?.deprecated, id).toBeUndefined();
+      expect(
+        BLOCKRUN_MODELS.filter((x) => x.id === id),
+        id,
+      ).toHaveLength(1);
+      expect(TOP_MODELS, id).toContain(id);
+    }
+  });
+
+  it("no routing chain names Haiku 4.5 or Kimi K3", () => {
+    for (const set of SETS) {
+      for (const tier of ["SIMPLE", "MEDIUM", "COMPLEX", "REASONING"] as const) {
+        const models = chain(set, tier);
+        expect(models, `${set}.${tier}`).not.toContain(OLD_HAIKU);
+        expect(models, `${set}.${tier}`).not.toContain(OLD_KIMI);
+      }
+    }
+  });
+
+  it("puts the successors in the slots the predecessors held", () => {
+    expect(DEFAULT_ROUTING_CONFIG.tiers.MEDIUM.primary).toBe(KIMI);
+    expect(DEFAULT_ROUTING_CONFIG.premiumTiers?.SIMPLE.primary).toBe(KIMI);
+    expect(DEFAULT_ROUTING_CONFIG.agenticTiers?.MEDIUM.primary).toBe(KIMI);
+    expect(chain("tiers", "SIMPLE")).toContain(KIMI);
+    expect(chain("premiumTiers", "MEDIUM")).toContain(KIMI);
+    expect(chain("premiumTiers", "COMPLEX")).toContain(KIMI);
+    expect(chain("agenticTiers", "SIMPLE")).toContain(KIMI);
+    expect(chain("agenticTiers", "COMPLEX")).toContain(KIMI);
+
+    expect(chain("premiumTiers", "SIMPLE")).toContain(HAIKU);
+    expect(chain("agenticTiers", "SIMPLE")).toContain(HAIKU);
+    expect(chain("agenticTiers", "MEDIUM")).toContain(HAIKU);
+  });
+
+  it("keeps eco free of both successors (eco was never on Haiku or Kimi)", () => {
+    for (const tier of ["SIMPLE", "MEDIUM", "COMPLEX", "REASONING"] as const) {
+      expect(chain("ecoTiers", tier)).not.toContain(HAIKU);
+      expect(chain("ecoTiers", tier)).not.toContain(KIMI);
+    }
+  });
+
+  it("keeps the predecessors defined and pinnable by id", () => {
+    for (const id of [OLD_HAIKU, OLD_KIMI]) {
+      const m = BLOCKRUN_MODELS.find((x) => x.id === id);
+      expect(m, id).toBeDefined();
+      expect(m?.deprecated, id).toBeUndefined();
+      expect(resolveModelAlias(id), id).toBe(id);
+      expect(resolveModelAlias(`blockrun/${id}`), id).toBe(id);
+    }
+    expect(resolveModelAlias("kimi-k3")).toBe(OLD_KIMI);
+    expect(resolveModelAlias("anthropic/claude-haiku-4-5")).toBe(OLD_HAIKU);
+  });
+
+  it("points the bare Kimi shorthands at the current flagship", () => {
+    for (const alias of ["kimi", "moonshot", "kimi-k2", "kimi-k3.1", "kimi-k3.1-pro"]) {
+      expect(resolveModelAlias(alias), alias).toBe(KIMI);
+    }
+    expect(resolveModelAlias("anthropic/claude-haiku-5-5")).toBe(HAIKU);
+  });
+});
+
+describe("2026-12-12 gateway repricing", () => {
+  // blockrun.ai and sol.blockrun.ai /api/v1/models on 2026-12-12.
+  it("prices every DeepSeek V4.1 Flash id at the promotional $0.093/$0.186", () => {
+    // 2026-12-07, blockrun #1260 (CAT-116): was $0.14/$0.28.
+    for (const id of [
+      "deepseek/deepseek-chat",
+      "deepseek/deepseek-reasoner",
+      "deepseek/deepseek-v4.1-flash",
+    ]) {
+      expect(
+        BLOCKRUN_MODELS.find((m) => m.id === id),
+        id,
+      ).toMatchObject({
+        inputPrice: 0.093,
+        outputPrice: 0.186,
+      });
+    }
+  });
+
+  it("prices GPT-5.6 Sol and Sol Pro at OpenAI's $5/$30 list rate", () => {
+    // 2026-12-08, blockrun #1265 (CAT-059): was $4/$20.
+    for (const id of ["openai/gpt-5.6-sol", "openai/gpt-5.6-sol-pro"]) {
+      expect(
+        BLOCKRUN_MODELS.find((m) => m.id === id),
+        id,
+      ).toMatchObject({
+        inputPrice: 5,
+        outputPrice: 30,
+      });
     }
   });
 });

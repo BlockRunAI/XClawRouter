@@ -102,8 +102,8 @@ XClawRouter automatically detects multi-step agentic tasks and routes to models 
 
 ```
 "what is 2+2"                    → gemini-flash (standard)
-"build the project then run tests" → kimi-k2.5 (auto-agentic)
-"fix the bug and make sure it works" → kimi-k2.5 (auto-agentic)
+"build the project then run tests" → kimi-k3.1-pro (auto-agentic)
+"fix the bug and make sure it works" → kimi-k3.1-pro (auto-agentic)
 ```
 
 **How it works:**
@@ -114,12 +114,12 @@ XClawRouter automatically detects multi-step agentic tasks and routes to models 
 
 **Agentic tier models** (optimized for multi-step autonomy):
 
-| Tier      | Agentic Model     | Why                            |
-| --------- | ----------------- | ------------------------------ |
-| SIMPLE    | claude-haiku-4.5  | Fast + reliable tool use       |
-| MEDIUM    | kimi-k2.5         | 200+ tool chains, 76% cheaper  |
-| COMPLEX   | claude-sonnet-4.6 | Best balance for complex tasks |
-| REASONING | kimi-k2.5         | Extended reasoning + execution |
+| Tier      | Agentic Model     | Why                                                                                     |
+| --------- | ----------------- | --------------------------------------------------------------------------------------- |
+| SIMPLE    | gpt-4o-mini       | Reliable tool calling at the lowest cost; kimi-k3.1-pro and claude-haiku-5.5 back it up |
+| MEDIUM    | kimi-k3.1-pro     | Moonshot flagship: tool calling, vision, 1M context                                     |
+| COMPLEX   | claude-sonnet-4.6 | Best balance for complex tasks                                                          |
+| REASONING | claude-sonnet-4.6 | Strong tool use + reasoning                                                             |
 
 ### Force Agentic Mode
 
@@ -148,7 +148,7 @@ When your request includes a `tools` array (function calling), XClawRouter autom
   messages: [{ role: "user", content: "Check the weather" }],
   tools: [{ type: "function", function: { name: "get_weather", ... } }]
 }
-// → Routes to claude-haiku-4.5 (excellent tool use)
+// → Routes to gpt-4o-mini, the agentic SIMPLE primary (reliable tool calling)
 // → Instead of gemini-flash (may produce malformed tool calls)
 ```
 
@@ -176,19 +176,20 @@ This prevents wasted API calls and faster fallback to capable models.
 Use short aliases instead of full model paths:
 
 ```bash
-/model free      # gpt-oss-120b (FREE!)
+/model free      # free/nemotron-3.5-lightning (FREE!)
 /model br-sonnet # anthropic/claude-sonnet-4.6
-/model br-opus   # anthropic/claude-opus-4
-/model br-haiku  # anthropic/claude-haiku-4.5
+/model opus      # anthropic/claude-opus-4.8
+/model haiku     # anthropic/claude-haiku-4.5
 /model gpt       # openai/gpt-4o
-/model gpt5      # openai/gpt-5.2
+/model gpt5      # openai/gpt-5.5
+/model codex     # openai/gpt-5.3-codex
 /model deepseek  # deepseek/deepseek-chat
 /model reasoner  # deepseek/deepseek-reasoner
-/model kimi      # nvidia/kimi-k2.5 (reliable); /model kimi-k2.6 for Moonshot flagship
-/model gemini    # google/gemini-2.5-pro
-/model flash     # google/gemini-2.5-flash
-/model grok      # xai/grok-3
-/model grok-fast # xai/grok-4-fast-reasoning
+/model kimi      # moonshot/kimi-k3.1-pro (Moonshot flagship); /model kimi-k3 for the previous one
+/model gemini    # google/gemini-3.8-flash
+/model flash     # google/gemini-3.5-flash-lite
+/model grok      # xai/grok-4.3
+/model grok-fast # xai/grok-4-1-fast-reasoning
 ```
 
 All aliases work with `/model blockrun/xxx` or just `/model xxx`.
@@ -197,12 +198,12 @@ All aliases work with `/model blockrun/xxx` or just `/model xxx`.
 
 ## Free Tier Fallback
 
-When your wallet balance hits $0, XClawRouter automatically falls back to the free model (`gpt-oss-120b`):
+When your wallet balance hits $0, XClawRouter automatically falls back to a free model (`free/nemotron-3.5-lightning` by default, the first free model not on your exclude list):
 
 ```
 Wallet: $0.00
 Request: "Help me write a function"
-→ Routes to gpt-oss-120b (FREE)
+→ Routes to free/nemotron-3.5-lightning (FREE)
 → No "insufficient funds" error
 → Keep building while you top up
 ```

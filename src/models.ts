@@ -30,6 +30,7 @@ export const MODEL_ALIASES: Record<string, string> = {
   "anthropic/claude-fable-5-1": "anthropic/claude-fable-5.1",
   "anthropic/claude-opus-5-5": "anthropic/claude-opus-5.5",
   "anthropic/claude-sonnet-5-5": "anthropic/claude-sonnet-5.5",
+  "anthropic/claude-haiku-5-5": "anthropic/claude-haiku-5.5",
   "opus-4.7": "anthropic/claude-opus-4.7",
   "opus-4-7": "anthropic/claude-opus-4.7",
   "opus-4.6": "anthropic/claude-opus-4.6",
@@ -78,7 +79,8 @@ export const MODEL_ALIASES: Record<string, string> = {
   deepseek: "deepseek/deepseek-chat",
   "deepseek-chat": "deepseek/deepseek-chat",
   reasoner: "deepseek/deepseek-reasoner",
-  // DeepSeek V4.1 Flash (2026-10-20) — PAID, same $0.14/$0.28 as deepseek-chat.
+  // DeepSeek V4.1 Flash (2026-10-20) — PAID, same rate as deepseek-chat
+  // ($0.093/$0.186 since 2026-12-07).
   // Explicit pins only; the free-tier v4-flash names below never move onto it.
   "deepseek-v4.1-flash": "deepseek/deepseek-v4.1-flash",
   "deepseek-v4-1-flash": "deepseek/deepseek-v4.1-flash",
@@ -91,9 +93,14 @@ export const MODEL_ALIASES: Record<string, string> = {
   // 2026-08-31: K2.6 and K2.5 are both off the live catalog; the bare aliases
   // follow the current flagship, K3. Explicit "kimi-k2.6"/"kimi-k2.5" pins keep
   // resolving to those exact ids.
-  kimi: "moonshot/kimi-k3",
-  moonshot: "moonshot/kimi-k3",
-  "kimi-k2": "moonshot/kimi-k3",
+  // 2026-12-12: the current flagship is K3.1 Pro, so the bare aliases follow it.
+  // "kimi-k3" pins the previous flagship, which is still served.
+  kimi: "moonshot/kimi-k3.1-pro",
+  moonshot: "moonshot/kimi-k3.1-pro",
+  "kimi-k2": "moonshot/kimi-k3.1-pro",
+  "kimi-k3.1-pro": "moonshot/kimi-k3.1-pro",
+  "kimi-k3.1": "moonshot/kimi-k3.1-pro",
+  "kimi-k3": "moonshot/kimi-k3",
   "kimi-k2.6": "moonshot/kimi-k2.6",
   "kimi-k2.5": "moonshot/kimi-k2.5",
   "nvidia/kimi-k2.5": "moonshot/kimi-k2.5",
@@ -866,12 +873,15 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
   },
 
   // DeepSeek
+  // 2026-12-07: the gateways moved every V4.1 Flash id (deepseek-chat,
+  // deepseek-reasoner, deepseek-v4.1-flash) from $0.14/$0.28 to a promotional
+  // $0.093/$0.186 (blockrun #1260, CAT-116). Move these back with the gateway.
   {
     id: "deepseek/deepseek-chat",
     name: "DeepSeek Chat (V4.1 Flash)",
     version: "4.1-flash",
-    inputPrice: 0.14,
-    outputPrice: 0.28,
+    inputPrice: 0.093,
+    outputPrice: 0.186,
     contextWindow: 1048576,
     maxOutput: 65536,
     toolCalling: true,
@@ -880,8 +890,8 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     id: "deepseek/deepseek-reasoner",
     name: "DeepSeek Reasoner (V4.1 Flash)",
     version: "4.1-flash",
-    inputPrice: 0.14,
-    outputPrice: 0.28,
+    inputPrice: 0.093,
+    outputPrice: 0.186,
     contextWindow: 1048576,
     maxOutput: 65536,
     reasoning: true,
@@ -893,8 +903,8 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     id: "deepseek/deepseek-v4.1-flash",
     name: "DeepSeek V4.1 Flash",
     version: "4.1-flash",
-    inputPrice: 0.14,
-    outputPrice: 0.28,
+    inputPrice: 0.093,
+    outputPrice: 0.186,
     contextWindow: 1048576,
     maxOutput: 65536,
     toolCalling: true,
@@ -1273,6 +1283,23 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     toolCalling: true,
   },
   {
+    // Haiku 4.5's successor and the Haiku rung in the routing chains
+    // (2026-12-12). Adaptive thinking, vision, tool calling. Above 100K input
+    // the gateway bills the whole request at $0.50/$2.50; the rate here is the
+    // base rate. Haiku 4.5 stays defined and pinnable.
+    id: "anthropic/claude-haiku-5.5",
+    name: "Claude Haiku 5.5",
+    version: "5.5",
+    inputPrice: 0.1,
+    outputPrice: 0.5,
+    contextWindow: 1000000,
+    maxOutput: 128000,
+    reasoning: true,
+    vision: true,
+    agentic: true,
+    toolCalling: true,
+  },
+  {
     // Terra/Luna repriced 2026-07-30 (OpenAI price cut, blockrun #326).
     id: "openai/gpt-5.6-terra",
     name: "GPT-5.6 Terra",
@@ -1287,12 +1314,13 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     toolCalling: true,
   },
   {
-    // Cut from $5/$30 on 2026-08-21.
+    // Cut from $5/$30 on 2026-08-21; back at OpenAI's $5/$30 list rate on
+    // 2026-12-08 (blockrun #1265, CAT-059).
     id: "openai/gpt-5.6-sol",
     name: "GPT-5.6 Sol",
     version: "5.6",
-    inputPrice: 4.0,
-    outputPrice: 20.0,
+    inputPrice: 5.0,
+    outputPrice: 30.0,
     contextWindow: 1050000,
     maxOutput: 128000,
     reasoning: true,
@@ -1318,8 +1346,8 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     id: "openai/gpt-5.6-sol-pro",
     name: "GPT-5.6 Sol Pro",
     version: "5.6",
-    inputPrice: 4.0,
-    outputPrice: 20.0,
+    inputPrice: 5.0,
+    outputPrice: 30.0,
     contextWindow: 1050000,
     maxOutput: 128000,
     reasoning: true,
@@ -1675,6 +1703,26 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     maxOutput: 131072,
   },
   {
+    // Moonshot's flagship since 2026-12: the post-trained successor to K3, and
+    // the Kimi rung in the routing chains (2026-12-12). Image + text input,
+    // returns reasoning_content. The "-fast" sibling (moonshot/kimi-k3.1-pro-fast)
+    // is not listed: the gateway does not advertise tool calling for it.
+    id: "moonshot/kimi-k3.1-pro",
+    name: "Kimi K3.1 Pro",
+    version: "k3.1-pro",
+    inputPrice: 2.0,
+    outputPrice: 10.0,
+    contextWindow: 1048576,
+    maxOutput: 65536,
+    reasoning: true,
+    vision: true,
+    agentic: true,
+    toolCalling: true,
+  },
+  {
+    // Previous flagship. Off the gateways' /v1/models listing since K3.1 Pro
+    // launched, but still served under its own id (2026-12-12), so an explicit
+    // pin keeps working. No routing chain names it.
     id: "moonshot/kimi-k3",
     name: "Kimi K3",
     version: "k3",
