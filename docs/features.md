@@ -198,12 +198,12 @@ All aliases work with `/model blockrun/xxx` or just `/model xxx`.
 
 ## Free Tier Fallback
 
-When your wallet balance hits $0, XClawRouter automatically falls back to the free model (`gpt-oss-120b`):
+When your wallet balance hits $0, XClawRouter automatically falls back to a free model (`free/nemotron-3.5-lightning` by default, the first free model not on your exclude list):
 
 ```
 Wallet: $0.00
 Request: "Help me write a function"
-→ Routes to gpt-oss-120b (FREE)
+→ Routes to free/nemotron-3.5-lightning (FREE)
 → No "insufficient funds" error
 → Keep building while you top up
 ```
