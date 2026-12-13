@@ -215,8 +215,8 @@ Request → Weighted Scorer (15 dimensions) → Tier → Best Model → Response
 
 | Tier      | ECO Model                              | AUTO Model            | PREMIUM Model     |
 | --------- | -------------------------------------- | --------------------- | ----------------- |
-| SIMPLE    | free/nemotron-3.5-lightning (**FREE**) | gemini-3.5-flash-lite | kimi-k3           |
-| MEDIUM    | gemini-3.1-flash-lite                  | kimi-k3               | gpt-5.3-codex     |
+| SIMPLE    | free/nemotron-3.5-lightning (**FREE**) | gemini-3.5-flash-lite | kimi-k3.1-pro     |
+| MEDIUM    | gemini-3.1-flash-lite                  | kimi-k3.1-pro         | gpt-5.3-codex     |
 | COMPLEX   | gemini-3.1-flash-lite                  | gemini-3.1-pro        | claude-opus-4.8   |
 | REASONING | deepseek-reasoner                      | deepseek-reasoner     | claude-sonnet-4.6 |
 
@@ -328,6 +328,7 @@ Live per-model prices: [blockrun.ai/pricing](https://blockrun.ai/pricing) (agent
 | google/gemini-2.5-flash-lite                | 1M      | tools                                        |
 | openai/gpt-4o-mini                          | 128K    | tools                                        |
 | openai/gpt-5.4-nano                         | 1M      | tools                                        |
+| anthropic/claude-haiku-5.5                  | 1M      | reasoning, vision, agentic, tools            |
 | openai/gpt-5-mini                           | 200K    | tools                                        |
 | google/gemini-3.1-flash-lite                | 1M      | tools                                        |
 | deepseek/deepseek-v4.1-flash                | 1M      | tools (V4.1 Flash, non-thinking)             |
@@ -389,6 +390,7 @@ Live per-model prices: [blockrun.ai/pricing](https://blockrun.ai/pricing) (agent
 | openai/gpt-5.1               | 400K    | reasoning, vision, agentic, tools                   |
 | anthropic/claude-sonnet-5    | 1M      | reasoning, vision, agentic, tools                   |
 | anthropic/claude-sonnet-5.5  | 1M      | reasoning, vision, agentic, tools                   |
+| moonshot/kimi-k3.1-pro       | 1M      | reasoning, vision, agentic, tools                   |
 | moonshot/kimi-k3             | 1M      | reasoning, vision, agentic, tools                   |
 
 ### Premium Models

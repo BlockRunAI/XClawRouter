@@ -102,8 +102,8 @@ XClawRouter automatically detects multi-step agentic tasks and routes to models 
 
 ```
 "what is 2+2"                    → gemini-flash (standard)
-"build the project then run tests" → kimi-k2.5 (auto-agentic)
-"fix the bug and make sure it works" → kimi-k2.5 (auto-agentic)
+"build the project then run tests" → kimi-k3.1-pro (auto-agentic)
+"fix the bug and make sure it works" → kimi-k3.1-pro (auto-agentic)
 ```
 
 **How it works:**
@@ -114,12 +114,12 @@ XClawRouter automatically detects multi-step agentic tasks and routes to models 
 
 **Agentic tier models** (optimized for multi-step autonomy):
 
-| Tier      | Agentic Model     | Why                            |
-| --------- | ----------------- | ------------------------------ |
-| SIMPLE    | claude-haiku-4.5  | Fast + reliable tool use       |
-| MEDIUM    | kimi-k2.5         | 200+ tool chains, 76% cheaper  |
-| COMPLEX   | claude-sonnet-4.6 | Best balance for complex tasks |
-| REASONING | kimi-k2.5         | Extended reasoning + execution |
+| Tier      | Agentic Model     | Why                                                                                     |
+| --------- | ----------------- | --------------------------------------------------------------------------------------- |
+| SIMPLE    | gpt-4o-mini       | Reliable tool calling at the lowest cost; kimi-k3.1-pro and claude-haiku-5.5 back it up |
+| MEDIUM    | kimi-k3.1-pro     | Moonshot flagship: tool calling, vision, 1M context                                     |
+| COMPLEX   | claude-sonnet-4.6 | Best balance for complex tasks                                                          |
+| REASONING | claude-sonnet-4.6 | Strong tool use + reasoning                                                             |
 
 ### Force Agentic Mode
 
@@ -148,7 +148,7 @@ When your request includes a `tools` array (function calling), XClawRouter autom
   messages: [{ role: "user", content: "Check the weather" }],
   tools: [{ type: "function", function: { name: "get_weather", ... } }]
 }
-// → Routes to claude-haiku-4.5 (excellent tool use)
+// → Routes to gpt-4o-mini, the agentic SIMPLE primary (reliable tool calling)
 // → Instead of gemini-flash (may produce malformed tool calls)
 ```
 
@@ -184,7 +184,7 @@ Use short aliases instead of full model paths:
 /model gpt5      # openai/gpt-5.2
 /model deepseek  # deepseek/deepseek-chat
 /model reasoner  # deepseek/deepseek-reasoner
-/model kimi      # nvidia/kimi-k2.5 (reliable); /model kimi-k2.6 for Moonshot flagship
+/model kimi      # moonshot/kimi-k3.1-pro (Moonshot flagship); /model kimi-k3 for the previous one
 /model gemini    # google/gemini-2.5-pro
 /model flash     # google/gemini-2.5-flash
 /model grok      # xai/grok-3

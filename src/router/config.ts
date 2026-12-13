@@ -1056,13 +1056,21 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
   //  - xiaomi/mimo-v2.5 -> deepseek/deepseek-v4.1-flash (2026-12-11, no
   //    provider serves MiMo)
   // The benchmark notes on moved rungs describe the old model and are dropped.
+  //
+  // Successor promotion, 2026-12-12. New flagships take their predecessor's
+  // slot in place, in every chain (auto, premium, agentic), as soon as both
+  // gateways serve them with tool calling and vision:
+  //  - moonshot/kimi-k3 -> moonshot/kimi-k3.1-pro ($2/$10; K3 left the
+  //    gateways' /v1/models listing)
+  //  - anthropic/claude-haiku-4.5 -> anthropic/claude-haiku-5.5 ($0.10/$0.50)
+  // The predecessors stay in the registry and stay pinnable by id.
   tiers: {
     SIMPLE: {
       primary: "google/gemini-3.5-flash-lite", // $0.30/$2.50 — what the gateway serves for gemini-2.5-flash
       fallback: [
         "google/gemini-3-flash-preview", // 1,398ms, IQ 46 — smarter fallback
         "deepseek/deepseek-chat", // 1,431ms, IQ 32, 41% retention
-        "moonshot/kimi-k3", // $3/$15
+        "moonshot/kimi-k3.1-pro", // $2/$10 — Kimi K3's successor
         "google/gemini-3.1-flash-lite", // $0.25/$1.50, 1M context — newest flash-lite
         "google/gemini-2.5-flash-lite", // 1,353ms, $0.10/$0.40
         "openai/gpt-5.4-nano", // $0.20/$1.25, 1M context
@@ -1071,7 +1079,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
       ],
     },
     MEDIUM: {
-      primary: "moonshot/kimi-k3", // $3/$15
+      primary: "moonshot/kimi-k3.1-pro", // $2/$10 — Kimi K3's successor
       fallback: [
         "google/gemini-3-flash-preview", // 1,398ms, IQ 46 — nearly same IQ, faster + cheaper
         "deepseek/deepseek-chat", // 1,431ms, IQ 32, 41% retention
@@ -1160,10 +1168,10 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
   // codex=complex coding, kimi=simple coding, sonnet=reasoning/instructions, opus=architecture/PM/audits
   premiumTiers: {
     SIMPLE: {
-      primary: "moonshot/kimi-k3", // $3/$15
+      primary: "moonshot/kimi-k3.1-pro", // $2/$10 — Kimi K3's successor
       fallback: [
         "google/gemini-3.5-flash-lite", // gemini-2.5-flash's successor
-        "anthropic/claude-haiku-4.5",
+        "anthropic/claude-haiku-5.5", // $0.10/$0.50 — Haiku 4.5's successor
         "google/gemini-2.5-flash-lite",
         "deepseek/deepseek-chat",
       ],
@@ -1171,7 +1179,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
     MEDIUM: {
       primary: "openai/gpt-5.3-codex", // $1.75/$14 - 400K context, 128K output, replaces 5.2
       fallback: [
-        "moonshot/kimi-k3", // Moonshot flagship
+        "moonshot/kimi-k3.1-pro", // Moonshot flagship
         "google/gemini-3.5-flash-lite", // gemini-2.5-flash's successor
         "google/gemini-3.8-flash", // gemini-2.5-pro's successor
         "xai/grok-4.3",
@@ -1188,7 +1196,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
         "anthropic/claude-opus-4.7", // in-family hot swap first
         "anthropic/claude-sonnet-4.6",
         "xai/grok-4.3", // 503-resistant flagship
-        "moonshot/kimi-k3", // Moonshot flagship, independent infra
+        "moonshot/kimi-k3.1-pro", // Moonshot flagship, independent infra
         "openai/gpt-6.3-astra", // Newest OpenAI flagship ($8/$40, 1.05M ctx, 2026-12-11)
         "openai/gpt-5.5", // Previous OpenAI flagship — 1M+ ctx, native agent + computer use
         "openai/gpt-5.4", // Older flagship (slow but stable, benchmarked at 6,213ms)
@@ -1213,17 +1221,17 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
     SIMPLE: {
       primary: "openai/gpt-4o-mini", // $0.15/$0.60 - best tool compliance at lowest cost
       fallback: [
-        "moonshot/kimi-k3", // 1,646ms, strong tool use quality
-        "anthropic/claude-haiku-4.5", // 2,305ms
+        "moonshot/kimi-k3.1-pro", // Kimi K3's successor — tool calling, vision
+        "anthropic/claude-haiku-5.5", // $0.10/$0.50 — Haiku 4.5's successor
         "zai/glm-5.3-flash", // 1,244ms, fast fallback
       ],
     },
     MEDIUM: {
-      primary: "moonshot/kimi-k3", // $3/$15
+      primary: "moonshot/kimi-k3.1-pro", // $2/$10 — Kimi K3's successor
       fallback: [
         "zai/glm-5.3-flash", // 1,244ms, fast fallback
         "openai/gpt-4o-mini", // 2,764ms, reliable tool calling
-        "anthropic/claude-haiku-4.5", // 2,305ms
+        "anthropic/claude-haiku-5.5", // $0.10/$0.50 — Haiku 4.5's successor
         "deepseek/deepseek-chat", // 1,431ms
       ],
     },
@@ -1236,7 +1244,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
         "anthropic/claude-opus-4.8", // Flagship Opus — in-family hot swap
         "anthropic/claude-opus-4.7",
         "xai/grok-4.3", // 1,348ms — strong tool use, independent infra
-        "moonshot/kimi-k3", // strong tool use, independent infra
+        "moonshot/kimi-k3.1-pro", // strong tool use, independent infra
         "openai/gpt-6.3-astra", // Newest OpenAI flagship — vision, reasoning, tool calling ($8/$40)
         "openai/gpt-5.5", // Previous flagship — native agent + computer use (exactly the agentic-tier use case)
         "openai/gpt-5.4", // Older flagship — 6,213ms, reliable
