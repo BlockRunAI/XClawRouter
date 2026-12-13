@@ -79,7 +79,8 @@ export const MODEL_ALIASES: Record<string, string> = {
   deepseek: "deepseek/deepseek-chat",
   "deepseek-chat": "deepseek/deepseek-chat",
   reasoner: "deepseek/deepseek-reasoner",
-  // DeepSeek V4.1 Flash (2026-10-20) — PAID, same $0.14/$0.28 as deepseek-chat.
+  // DeepSeek V4.1 Flash (2026-10-20) — PAID, same rate as deepseek-chat
+  // ($0.093/$0.186 since 2026-12-07).
   // Explicit pins only; the free-tier v4-flash names below never move onto it.
   "deepseek-v4.1-flash": "deepseek/deepseek-v4.1-flash",
   "deepseek-v4-1-flash": "deepseek/deepseek-v4.1-flash",
@@ -872,12 +873,15 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
   },
 
   // DeepSeek
+  // 2026-12-07: the gateways moved every V4.1 Flash id (deepseek-chat,
+  // deepseek-reasoner, deepseek-v4.1-flash) from $0.14/$0.28 to a promotional
+  // $0.093/$0.186 (blockrun #1260, CAT-116). Move these back with the gateway.
   {
     id: "deepseek/deepseek-chat",
     name: "DeepSeek Chat (V4.1 Flash)",
     version: "4.1-flash",
-    inputPrice: 0.14,
-    outputPrice: 0.28,
+    inputPrice: 0.093,
+    outputPrice: 0.186,
     contextWindow: 1048576,
     maxOutput: 65536,
     toolCalling: true,
@@ -886,8 +890,8 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     id: "deepseek/deepseek-reasoner",
     name: "DeepSeek Reasoner (V4.1 Flash)",
     version: "4.1-flash",
-    inputPrice: 0.14,
-    outputPrice: 0.28,
+    inputPrice: 0.093,
+    outputPrice: 0.186,
     contextWindow: 1048576,
     maxOutput: 65536,
     reasoning: true,
@@ -899,8 +903,8 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     id: "deepseek/deepseek-v4.1-flash",
     name: "DeepSeek V4.1 Flash",
     version: "4.1-flash",
-    inputPrice: 0.14,
-    outputPrice: 0.28,
+    inputPrice: 0.093,
+    outputPrice: 0.186,
     contextWindow: 1048576,
     maxOutput: 65536,
     toolCalling: true,
@@ -1310,12 +1314,13 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     toolCalling: true,
   },
   {
-    // Cut from $5/$30 on 2026-08-21.
+    // Cut from $5/$30 on 2026-08-21; back at OpenAI's $5/$30 list rate on
+    // 2026-12-08 (blockrun #1265, CAT-059).
     id: "openai/gpt-5.6-sol",
     name: "GPT-5.6 Sol",
     version: "5.6",
-    inputPrice: 4.0,
-    outputPrice: 20.0,
+    inputPrice: 5.0,
+    outputPrice: 30.0,
     contextWindow: 1050000,
     maxOutput: 128000,
     reasoning: true,
@@ -1341,8 +1346,8 @@ export const BLOCKRUN_MODELS: BlockRunModel[] = [
     id: "openai/gpt-5.6-sol-pro",
     name: "GPT-5.6 Sol Pro",
     version: "5.6",
-    inputPrice: 4.0,
-    outputPrice: 20.0,
+    inputPrice: 5.0,
+    outputPrice: 30.0,
     contextWindow: 1050000,
     maxOutput: 128000,
     reasoning: true,

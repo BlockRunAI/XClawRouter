@@ -6,12 +6,12 @@ XClawRouter offers four routing profiles to balance cost vs quality. Prices are 
 
 Use `blockrun/eco` for maximum cost savings.
 
-| Tier      | Primary Model                | Input | Output |
-| --------- | ---------------------------- | ----- | ------ |
-| SIMPLE    | free/gpt-oss-120b            | $0.00 | $0.00  |
-| MEDIUM    | google/gemini-3.1-flash-lite | $0.25 | $1.50  |
-| COMPLEX   | google/gemini-3.1-flash-lite | $0.25 | $1.50  |
-| REASONING | xai/grok-4-1-fast-reasoning  | $0.20 | $0.50  |
+| Tier      | Primary Model                | Input  | Output |
+| --------- | ---------------------------- | ------ | ------ |
+| SIMPLE    | free/nemotron-3.5-lightning  | $0.00  | $0.00  |
+| MEDIUM    | google/gemini-3.1-flash-lite | $0.25  | $1.50  |
+| COMPLEX   | google/gemini-3.1-flash-lite | $0.25  | $1.50  |
+| REASONING | deepseek/deepseek-reasoner   | $0.093 | $0.186 |
 
 ---
 
@@ -19,12 +19,12 @@ Use `blockrun/eco` for maximum cost savings.
 
 Use `blockrun/auto` for the best quality/price balance.
 
-| Tier      | Primary Model               | Input | Output |
-| --------- | --------------------------- | ----- | ------ |
-| SIMPLE    | google/gemini-2.5-flash     | $0.30 | $2.50  |
-| MEDIUM    | moonshot/kimi-k3.1-pro      | $2.00 | $10.00 |
-| COMPLEX   | google/gemini-3.1-pro       | $2.00 | $12.00 |
-| REASONING | xai/grok-4-1-fast-reasoning | $0.20 | $0.50  |
+| Tier      | Primary Model                | Input  | Output |
+| --------- | ---------------------------- | ------ | ------ |
+| SIMPLE    | google/gemini-3.5-flash-lite | $0.30  | $2.50  |
+| MEDIUM    | moonshot/kimi-k3.1-pro       | $2.00  | $10.00 |
+| COMPLEX   | google/gemini-3.1-pro        | $2.00  | $12.00 |
+| REASONING | deepseek/deepseek-reasoner   | $0.093 | $0.186 |
 
 ---
 
@@ -32,12 +32,12 @@ Use `blockrun/auto` for the best quality/price balance.
 
 Use `blockrun/premium` for maximum quality.
 
-| Tier      | Primary Model          | Input | Output |
-| --------- | ---------------------- | ----- | ------ |
-| SIMPLE    | moonshot/kimi-k3.1-pro | $2.00 | $10.00 |
-| MEDIUM    | openai/gpt-5.3-codex   | $1.75 | $14.00 |
-| COMPLEX   | claude-opus-4.8        | $5.00 | $25.00 |
-| REASONING | claude-sonnet-4.6      | $3.00 | $15.00 |
+| Tier      | Primary Model               | Input | Output |
+| --------- | --------------------------- | ----- | ------ |
+| SIMPLE    | moonshot/kimi-k3.1-pro      | $2.00 | $10.00 |
+| MEDIUM    | openai/gpt-5.3-codex        | $1.75 | $14.00 |
+| COMPLEX   | anthropic/claude-opus-4.8   | $5.00 | $25.00 |
+| REASONING | anthropic/claude-sonnet-4.6 | $3.00 | $15.00 |
 
 ---
 
@@ -45,12 +45,12 @@ Use `blockrun/premium` for maximum quality.
 
 XClawRouter auto-detects agentic patterns (tool use, multi-step autonomy) and switches to agent-tuned primaries.
 
-| Tier      | Primary Model          | Input | Output |
-| --------- | ---------------------- | ----- | ------ |
-| SIMPLE    | openai/gpt-4o-mini     | $0.15 | $0.60  |
-| MEDIUM    | moonshot/kimi-k3.1-pro | $2.00 | $10.00 |
-| COMPLEX   | claude-sonnet-4.6      | $3.00 | $15.00 |
-| REASONING | claude-sonnet-4.6      | $3.00 | $15.00 |
+| Tier      | Primary Model               | Input | Output |
+| --------- | --------------------------- | ----- | ------ |
+| SIMPLE    | openai/gpt-4o-mini          | $0.15 | $0.60  |
+| MEDIUM    | moonshot/kimi-k3.1-pro      | $2.00 | $10.00 |
+| COMPLEX   | anthropic/claude-sonnet-4.6 | $3.00 | $15.00 |
+| REASONING | anthropic/claude-sonnet-4.6 | $3.00 | $15.00 |
 
 ---
 

@@ -176,19 +176,20 @@ This prevents wasted API calls and faster fallback to capable models.
 Use short aliases instead of full model paths:
 
 ```bash
-/model free      # gpt-oss-120b (FREE!)
+/model free      # free/nemotron-3.5-lightning (FREE!)
 /model br-sonnet # anthropic/claude-sonnet-4.6
-/model br-opus   # anthropic/claude-opus-4
-/model br-haiku  # anthropic/claude-haiku-4.5
+/model opus      # anthropic/claude-opus-4.8
+/model haiku     # anthropic/claude-haiku-4.5
 /model gpt       # openai/gpt-4o
-/model gpt5      # openai/gpt-5.2
+/model gpt5      # openai/gpt-5.5
+/model codex     # openai/gpt-5.3-codex
 /model deepseek  # deepseek/deepseek-chat
 /model reasoner  # deepseek/deepseek-reasoner
 /model kimi      # moonshot/kimi-k3.1-pro (Moonshot flagship); /model kimi-k3 for the previous one
-/model gemini    # google/gemini-2.5-pro
-/model flash     # google/gemini-2.5-flash
-/model grok      # xai/grok-3
-/model grok-fast # xai/grok-4-fast-reasoning
+/model gemini    # google/gemini-3.8-flash
+/model flash     # google/gemini-3.5-flash-lite
+/model grok      # xai/grok-4.3
+/model grok-fast # xai/grok-4-1-fast-reasoning
 ```
 
 All aliases work with `/model blockrun/xxx` or just `/model xxx`.

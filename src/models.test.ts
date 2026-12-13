@@ -58,7 +58,8 @@ describe("2026-10-20 live catalog sync", () => {
   // Rates, context and max output from blockrun.ai/api/v1/models on 2026-10-20.
   const added: Array<[string, number, number, number, number]> = [
     ["openai/gpt-6.1-sol", 2, 10, 1_050_000, 128_000],
-    ["openai/gpt-5.6-sol-pro", 4, 20, 1_050_000, 128_000],
+    // 2026-12-08: back at OpenAI's $5/$30 list rate (was $4/$20; blockrun #1265, CAT-059).
+    ["openai/gpt-5.6-sol-pro", 5, 30, 1_050_000, 128_000],
     ["openai/gpt-5.6-terra-pro", 2, 12, 1_050_000, 128_000],
     ["openai/gpt-5.6-luna-pro", 0.2, 1.2, 1_050_000, 128_000],
     ["openai/chat-latest", 5, 30, 128_000, 128_000],
@@ -166,9 +167,10 @@ describe("2026-10-20 live catalog sync", () => {
 
 describe("DeepSeek V4.1 Flash (2026-10-20)", () => {
   it("carries the paid id at the gateway's rate and pins it explicitly", () => {
+    // 2026-12-07: promotional $0.093/$0.186 (was $0.14/$0.28; blockrun #1260, CAT-116).
     expect(BLOCKRUN_MODELS.find((m) => m.id === "deepseek/deepseek-v4.1-flash")).toMatchObject({
-      inputPrice: 0.14,
-      outputPrice: 0.28,
+      inputPrice: 0.093,
+      outputPrice: 0.186,
       contextWindow: 1_048_576,
       maxOutput: 65_536,
     });
@@ -326,5 +328,38 @@ describe("Haiku 5.5 and Kimi K3.1 Pro take their predecessors' routing slots (20
       expect(resolveModelAlias(alias), alias).toBe(KIMI);
     }
     expect(resolveModelAlias("anthropic/claude-haiku-5-5")).toBe(HAIKU);
+  });
+});
+
+describe("2026-12-12 gateway repricing", () => {
+  // blockrun.ai and sol.blockrun.ai /api/v1/models on 2026-12-12.
+  it("prices every DeepSeek V4.1 Flash id at the promotional $0.093/$0.186", () => {
+    // 2026-12-07, blockrun #1260 (CAT-116): was $0.14/$0.28.
+    for (const id of [
+      "deepseek/deepseek-chat",
+      "deepseek/deepseek-reasoner",
+      "deepseek/deepseek-v4.1-flash",
+    ]) {
+      expect(
+        BLOCKRUN_MODELS.find((m) => m.id === id),
+        id,
+      ).toMatchObject({
+        inputPrice: 0.093,
+        outputPrice: 0.186,
+      });
+    }
+  });
+
+  it("prices GPT-5.6 Sol and Sol Pro at OpenAI's $5/$30 list rate", () => {
+    // 2026-12-08, blockrun #1265 (CAT-059): was $4/$20.
+    for (const id of ["openai/gpt-5.6-sol", "openai/gpt-5.6-sol-pro"]) {
+      expect(
+        BLOCKRUN_MODELS.find((m) => m.id === id),
+        id,
+      ).toMatchObject({
+        inputPrice: 5,
+        outputPrice: 30,
+      });
+    }
   });
 });

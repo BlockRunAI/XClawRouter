@@ -1104,7 +1104,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
       ],
     },
     REASONING: {
-      primary: "deepseek/deepseek-reasoner", // $0.14/$0.28
+      primary: "deepseek/deepseek-reasoner", // $0.093/$0.186
       fallback: [
         "deepseek/deepseek-v4.1-flash", // mimo-v2.5's successor
         "deepseek/deepseek-v4-pro", // V4 Pro flagship ($1.32/$3.96)
@@ -1156,7 +1156,7 @@ export const DEFAULT_ROUTING_CONFIG: RoutingConfig = {
       ],
     },
     REASONING: {
-      primary: "deepseek/deepseek-reasoner", // $0.14/$0.28
+      primary: "deepseek/deepseek-reasoner", // $0.093/$0.186
       fallback: [
         "deepseek/deepseek-v4.1-flash", // mimo-v2.5's successor
         "deepseek/deepseek-v4-pro", // V4 Pro flagship — $1.32/$3.96
