@@ -59088,6 +59088,7 @@ var MODEL_ALIASES = {
   "anthropic/claude-fable-5-1": "anthropic/claude-fable-5.1",
   "anthropic/claude-opus-5-5": "anthropic/claude-opus-5.5",
   "anthropic/claude-sonnet-5-5": "anthropic/claude-sonnet-5.5",
+  "anthropic/claude-haiku-5-5": "anthropic/claude-haiku-5.5",
   "opus-4.7": "anthropic/claude-opus-4.7",
   "opus-4-7": "anthropic/claude-opus-4.7",
   "opus-4.6": "anthropic/claude-opus-4.6",
@@ -59146,9 +59147,14 @@ var MODEL_ALIASES = {
   // 2026-08-31: K2.6 and K2.5 are both off the live catalog; the bare aliases
   // follow the current flagship, K3. Explicit "kimi-k2.6"/"kimi-k2.5" pins keep
   // resolving to those exact ids.
-  kimi: "moonshot/kimi-k3",
-  moonshot: "moonshot/kimi-k3",
-  "kimi-k2": "moonshot/kimi-k3",
+  // 2026-12-12: the current flagship is K3.1 Pro, so the bare aliases follow it.
+  // "kimi-k3" pins the previous flagship, which is still served.
+  kimi: "moonshot/kimi-k3.1-pro",
+  moonshot: "moonshot/kimi-k3.1-pro",
+  "kimi-k2": "moonshot/kimi-k3.1-pro",
+  "kimi-k3.1-pro": "moonshot/kimi-k3.1-pro",
+  "kimi-k3.1": "moonshot/kimi-k3.1-pro",
+  "kimi-k3": "moonshot/kimi-k3",
   "kimi-k2.6": "moonshot/kimi-k2.6",
   "kimi-k2.5": "moonshot/kimi-k2.5",
   "nvidia/kimi-k2.5": "moonshot/kimi-k2.5",
@@ -59288,7 +59294,7 @@ var MODEL_ALIASES = {
   // the flux aliases are gone rather than pointing at a guaranteed 400.
   dalle: "openai/gpt-image-2",
   "dall-e": "openai/gpt-image-2",
-  "gpt-image": "openai/gpt-image-1",
+  "gpt-image": "openai/gpt-image-2",
   "gpt-image-2": "openai/gpt-image-2",
   "nano-banana": "google/nano-banana",
   banana: "google/nano-banana",
@@ -60241,6 +60247,23 @@ var BLOCKRUN_MODELS = [
     toolCalling: true
   },
   {
+    // Haiku 4.5's successor and the Haiku rung in the routing chains
+    // (2026-12-12). Adaptive thinking, vision, tool calling. Above 100K input
+    // the gateway bills the whole request at $0.50/$2.50; the rate here is the
+    // base rate. Haiku 4.5 stays defined and pinnable.
+    id: "anthropic/claude-haiku-5.5",
+    name: "Claude Haiku 5.5",
+    version: "5.5",
+    inputPrice: 0.1,
+    outputPrice: 0.5,
+    contextWindow: 1e6,
+    maxOutput: 128e3,
+    reasoning: true,
+    vision: true,
+    agentic: true,
+    toolCalling: true
+  },
+  {
     // Terra/Luna repriced 2026-07-30 (OpenAI price cut, blockrun #326).
     id: "openai/gpt-5.6-terra",
     name: "GPT-5.6 Terra",
@@ -60345,6 +60368,24 @@ var BLOCKRUN_MODELS = [
     contextWindow: 128e3,
     maxOutput: 128e3,
     vision: true,
+    toolCalling: true
+  },
+  {
+    // GPT-6.3 Astra (blockrun 2026-12-11): OpenAI's newest flagship, live on
+    // blockrun.ai and sol.blockrun.ai. $8/$40, cached input $0.40, cache write
+    // $10; above 272K input BlockRun bills the whole request at $16/$60. The
+    // gateway handles the request contract (GPT-6.2 Astra's): tool calls go
+    // through /v1/responses upstream, and Flex (service_tier) is refused.
+    id: "openai/gpt-6.3-astra",
+    name: "GPT-6.3 Astra",
+    version: "6.3",
+    inputPrice: 8,
+    outputPrice: 40,
+    contextWindow: 105e4,
+    maxOutput: 128e3,
+    reasoning: true,
+    vision: true,
+    agentic: true,
     toolCalling: true
   },
   {
@@ -60625,6 +60666,26 @@ var BLOCKRUN_MODELS = [
     maxOutput: 131072
   },
   {
+    // Moonshot's flagship since 2026-12: the post-trained successor to K3, and
+    // the Kimi rung in the routing chains (2026-12-12). Image + text input,
+    // returns reasoning_content. The "-fast" sibling (moonshot/kimi-k3.1-pro-fast)
+    // is not listed: the gateway does not advertise tool calling for it.
+    id: "moonshot/kimi-k3.1-pro",
+    name: "Kimi K3.1 Pro",
+    version: "k3.1-pro",
+    inputPrice: 2,
+    outputPrice: 10,
+    contextWindow: 1048576,
+    maxOutput: 65536,
+    reasoning: true,
+    vision: true,
+    agentic: true,
+    toolCalling: true
+  },
+  {
+    // Previous flagship. Off the gateways' /v1/models listing since K3.1 Pro
+    // launched, but still served under its own id (2026-12-12), so an explicit
+    // pin keeps working. No routing chain names it.
     id: "moonshot/kimi-k3",
     name: "Kimi K3",
     version: "k3",
@@ -77983,6 +78044,14 @@ var DEFAULT_ROUTING_CONFIG = {
   //  - xiaomi/mimo-v2.5 -> deepseek/deepseek-v4.1-flash (2026-12-11, no
   //    provider serves MiMo)
   // The benchmark notes on moved rungs describe the old model and are dropped.
+  //
+  // Successor promotion, 2026-12-12. New flagships take their predecessor's
+  // slot in place, in every chain (auto, premium, agentic), as soon as both
+  // gateways serve them with tool calling and vision:
+  //  - moonshot/kimi-k3 -> moonshot/kimi-k3.1-pro ($2/$10; K3 left the
+  //    gateways' /v1/models listing)
+  //  - anthropic/claude-haiku-4.5 -> anthropic/claude-haiku-5.5 ($0.10/$0.50)
+  // The predecessors stay in the registry and stay pinnable by id.
   tiers: {
     SIMPLE: {
       primary: "google/gemini-3.5-flash-lite",
@@ -77992,8 +78061,8 @@ var DEFAULT_ROUTING_CONFIG = {
         // 1,398ms, IQ 46 — smarter fallback
         "deepseek/deepseek-chat",
         // 1,431ms, IQ 32, 41% retention
-        "moonshot/kimi-k3",
-        // $3/$15
+        "moonshot/kimi-k3.1-pro",
+        // $2/$10 — Kimi K3's successor
         "google/gemini-3.1-flash-lite",
         // $0.25/$1.50, 1M context — newest flash-lite
         "google/gemini-2.5-flash-lite",
@@ -78007,8 +78076,8 @@ var DEFAULT_ROUTING_CONFIG = {
       ]
     },
     MEDIUM: {
-      primary: "moonshot/kimi-k3",
-      // $3/$15
+      primary: "moonshot/kimi-k3.1-pro",
+      // $2/$10 — Kimi K3's successor
       fallback: [
         "google/gemini-3-flash-preview",
         // 1,398ms, IQ 46 — nearly same IQ, faster + cheaper
@@ -78040,10 +78109,12 @@ var DEFAULT_ROUTING_CONFIG = {
         // 1,431ms, IQ 32
         "google/gemini-3.5-flash-lite",
         // cheap last resort (gemini-2.5-flash's successor)
+        "openai/gpt-6.3-astra",
+        // Newest OpenAI flagship ($8/$40, 1.05M ctx, 2026-12-11); benchmark TBD
         "openai/gpt-5.5",
-        // Newest OpenAI flagship — 1M+ ctx, native agent + computer use; benchmark TBD
+        // Previous OpenAI flagship ($5/$30) — 1M+ ctx, native agent + computer use
         "openai/gpt-5.4"
-        // 6,213ms, IQ 57 — previous flagship, benchmarked
+        // 6,213ms, IQ 57 — older flagship, benchmarked
       ]
     },
     REASONING: {
@@ -78126,12 +78197,13 @@ var DEFAULT_ROUTING_CONFIG = {
   // codex=complex coding, kimi=simple coding, sonnet=reasoning/instructions, opus=architecture/PM/audits
   premiumTiers: {
     SIMPLE: {
-      primary: "moonshot/kimi-k3",
-      // $3/$15
+      primary: "moonshot/kimi-k3.1-pro",
+      // $2/$10 — Kimi K3's successor
       fallback: [
         "google/gemini-3.5-flash-lite",
         // gemini-2.5-flash's successor
-        "anthropic/claude-haiku-4.5",
+        "anthropic/claude-haiku-5.5",
+        // $0.10/$0.50 — Haiku 4.5's successor
         "google/gemini-2.5-flash-lite",
         "deepseek/deepseek-chat"
       ]
@@ -78140,7 +78212,7 @@ var DEFAULT_ROUTING_CONFIG = {
       primary: "openai/gpt-5.3-codex",
       // $1.75/$14 - 400K context, 128K output, replaces 5.2
       fallback: [
-        "moonshot/kimi-k3",
+        "moonshot/kimi-k3.1-pro",
         // Moonshot flagship
         "google/gemini-3.5-flash-lite",
         // gemini-2.5-flash's successor
@@ -78163,12 +78235,14 @@ var DEFAULT_ROUTING_CONFIG = {
         "anthropic/claude-sonnet-4.6",
         "xai/grok-4.3",
         // 503-resistant flagship
-        "moonshot/kimi-k3",
+        "moonshot/kimi-k3.1-pro",
         // Moonshot flagship, independent infra
+        "openai/gpt-6.3-astra",
+        // Newest OpenAI flagship ($8/$40, 1.05M ctx, 2026-12-11)
         "openai/gpt-5.5",
-        // Newest OpenAI flagship — 1M+ ctx, native agent + computer use
+        // Previous OpenAI flagship — 1M+ ctx, native agent + computer use
         "openai/gpt-5.4",
-        // Previous flagship (slow but stable, benchmarked at 6,213ms)
+        // Older flagship (slow but stable, benchmarked at 6,213ms)
         "openai/gpt-5.3-codex",
         "deepseek/deepseek-chat",
         // Cheap, reliable
@@ -78196,24 +78270,24 @@ var DEFAULT_ROUTING_CONFIG = {
       primary: "openai/gpt-4o-mini",
       // $0.15/$0.60 - best tool compliance at lowest cost
       fallback: [
-        "moonshot/kimi-k3",
-        // 1,646ms, strong tool use quality
-        "anthropic/claude-haiku-4.5",
-        // 2,305ms
+        "moonshot/kimi-k3.1-pro",
+        // Kimi K3's successor — tool calling, vision
+        "anthropic/claude-haiku-5.5",
+        // $0.10/$0.50 — Haiku 4.5's successor
         "zai/glm-5.3-flash"
         // 1,244ms, fast fallback
       ]
     },
     MEDIUM: {
-      primary: "moonshot/kimi-k3",
-      // $3/$15
+      primary: "moonshot/kimi-k3.1-pro",
+      // $2/$10 — Kimi K3's successor
       fallback: [
         "zai/glm-5.3-flash",
         // 1,244ms, fast fallback
         "openai/gpt-4o-mini",
         // 2,764ms, reliable tool calling
-        "anthropic/claude-haiku-4.5",
-        // 2,305ms
+        "anthropic/claude-haiku-5.5",
+        // $0.10/$0.50 — Haiku 4.5's successor
         "deepseek/deepseek-chat"
         // 1,431ms
       ]
@@ -78230,12 +78304,14 @@ var DEFAULT_ROUTING_CONFIG = {
         "anthropic/claude-opus-4.7",
         "xai/grok-4.3",
         // 1,348ms — strong tool use, independent infra
-        "moonshot/kimi-k3",
+        "moonshot/kimi-k3.1-pro",
         // strong tool use, independent infra
+        "openai/gpt-6.3-astra",
+        // Newest OpenAI flagship — vision, reasoning, tool calling ($8/$40)
         "openai/gpt-5.5",
-        // Newest flagship — native agent + computer use (exactly the agentic-tier use case)
+        // Previous flagship — native agent + computer use (exactly the agentic-tier use case)
         "openai/gpt-5.4",
-        // Previous flagship — 6,213ms, reliable
+        // Older flagship — 6,213ms, reliable
         "deepseek/deepseek-chat",
         // 1,431ms — cheap, reliable
         "free/nemotron-3.5-lightning"
@@ -82082,10 +82158,10 @@ var IMAGE_PRICING = {
     default: 0.04,
     sizes: { "1024x1024": 0.04, "1792x1024": 0.08, "1024x1792": 0.08 }
   },
-  "openai/gpt-image-1": {
-    default: 0.02,
-    sizes: { "1024x1024": 0.02, "1536x1024": 0.04, "1024x1536": 0.04 }
-  },
+  // openai/gpt-image-1 is gone: its provider shut it down on 2026-10-23 and
+  // the gateways retire it (blockrun spec 2026-12-04-gpt-image-1-retire), so
+  // it is not offered, aliased or defaulted here. An explicit request for it
+  // is forwarded unchanged and the gateway answers 400 `model_retired`.
   // Prices mirrored from the gateway catalog (pricePerImage / per-size).
   "openai/gpt-image-2": {
     default: 0.06,
@@ -82122,6 +82198,7 @@ var IMAGE_PRICING = {
     }
   }
 };
+var DEFAULT_IMAGE_EDIT_MODEL = "openai/gpt-image-2";
 var VIDEO_PRICING = {
   "xai/grok-imagine-video": { pricePerSecond: 0.05, defaultDurationSeconds: 8 },
   "xai/grok-imagine-video-1.5": { pricePerSecond: 0.08, defaultDurationSeconds: 8 },
@@ -82718,7 +82795,7 @@ async function startProxy(options) {
         }
         const rawBody = Buffer.concat(chunks);
         let reqBody;
-        let img2imgModel = "openai/gpt-image-1";
+        let img2imgModel = DEFAULT_IMAGE_EDIT_MODEL;
         let img2imgCost = 0;
         try {
           const parsed = JSON.parse(rawBody.toString());
@@ -82744,7 +82821,7 @@ async function startProxy(options) {
               console.log(`[XClawRouter] img2img: read ${field} file \u2192 data URI`);
             }
           }
-          if (!parsed.model) parsed.model = "openai/gpt-image-1";
+          if (!parsed.model) parsed.model = DEFAULT_IMAGE_EDIT_MODEL;
           img2imgModel = parsed.model;
           img2imgCost = estimateImageCost(img2imgModel, parsed.size, parsed.n || 1);
           reqBody = JSON.stringify(parsed);
@@ -83553,8 +83630,12 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
             "dall-e-3": "openai/gpt-image-2",
             dalle3: "openai/gpt-image-2",
             dalle: "openai/gpt-image-2",
-            "gpt-image": "openai/gpt-image-1",
-            "gpt-image-1": "openai/gpt-image-1",
+            // `gpt-image` follows the current OpenAI model. No `gpt-image-1`
+            // shorthand: that model is retired, and an alias would either swap
+            // the model silently or send a guaranteed 400. `--model
+            // gpt-image-1` is forwarded as typed, so the gateway's
+            // `model_retired` answer reaches the caller.
+            "gpt-image": "openai/gpt-image-2",
             "gpt-image-2": "openai/gpt-image-2",
             banana: "google/nano-banana",
             "nano-banana": "google/nano-banana",
@@ -83591,7 +83672,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
             "  nano-banana       Google Gemini Flash \u2014 $0.05/image",
             "  banana-pro        Google Gemini Pro \u2014 $0.10/image (up to 4K)",
             "  dall-e-3          OpenAI DALL-E 3 \u2014 $0.04/image",
-            "  gpt-image         OpenAI GPT Image 1 \u2014 $0.02/image",
+            "  gpt-image-2       OpenAI GPT Image 2 \u2014 $0.06/image (alias: gpt-image)",
             "  flux              Black Forest Flux 1.1 Pro \u2014 $0.04/image",
             "",
             "Examples:",
@@ -83760,7 +83841,7 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
       }
       if (lastContent.startsWith("/img2img")) {
         const imgArgs = lastContent.slice("/img2img".length).trim();
-        let img2imgModel = "openai/gpt-image-1";
+        let img2imgModel = DEFAULT_IMAGE_EDIT_MODEL;
         let img2imgSize = "1024x1024";
         let imagePath = null;
         let maskPath = null;
@@ -83784,8 +83865,8 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
         if (img2imgModelMatch) {
           const raw = img2imgModelMatch[1];
           const IMG2IMG_ALIASES = {
-            "gpt-image": "openai/gpt-image-1",
-            "gpt-image-1": "openai/gpt-image-1"
+            "gpt-image": "openai/gpt-image-2",
+            "gpt-image-2": "openai/gpt-image-2"
           };
           img2imgModel = IMG2IMG_ALIASES[raw] ?? raw;
           img2imgPrompt = img2imgPrompt.replace(/--model\s+\S+/, "").trim();
@@ -83796,11 +83877,11 @@ async function proxyRequest(req, res, apiBase, payFetch, options, routerOpts, de
           "Options:",
           "  --image <path>   Source image path (required)",
           "  --mask <path>    Mask image path (optional, white = area to edit)",
-          "  --model <model>  Model (default: gpt-image-1)",
+          `  --model <model>  Model (default: ${DEFAULT_IMAGE_EDIT_MODEL.replace(/^openai\//, "")})`,
           "  --size <WxH>     Output size (default: 1024x1024)",
           "",
           "Models:",
-          "  gpt-image-1      OpenAI GPT Image 1 \u2014 $0.02/image",
+          "  gpt-image-2      OpenAI GPT Image 2 \u2014 $0.06/image",
           "",
           "Examples:",
           "  /img2img --image ~/photo.png change background to starry sky",
@@ -85598,8 +85679,10 @@ var top_models_default = [
   "anthropic/claude-sonnet-5",
   "anthropic/claude-sonnet-4.6",
   "anthropic/claude-sonnet-4.5",
+  "anthropic/claude-haiku-5.5",
   "anthropic/claude-haiku-4.5",
   "anthropic/claude-opus-4.5",
+  "openai/gpt-6.3-astra",
   "openai/gpt-6-astra",
   "openai/gpt-6-sol",
   "openai/gpt-6.1-sol",
@@ -85644,6 +85727,7 @@ var top_models_default = [
   "poolside/laguna-s-2.1",
   "minimax/minimax-m3",
   "minimax/minimax-m2.7",
+  "moonshot/kimi-k3.1-pro",
   "moonshot/kimi-k3",
   "qwen/qwen3.7-max",
   "qwen/qwen3.8-max",
@@ -86085,7 +86169,7 @@ var PARTNER_SERVICES = [
     partner: "BlockRun",
     category: "Image & Video",
     shortDescription: "8 image models (DALL-E, Flux, Grok, ...)",
-    description: "Generate an image from a text prompt. Models available: google/nano-banana (default), google/nano-banana-pro (up to 4K), openai/gpt-image-1, openai/dall-e-3, black-forest/flux-1.1-pro, xai/grok-imagine-image, xai/grok-imagine-image-pro, zai/cogview-4. Returns a local http://localhost:8402/images/<file>.png URL.",
+    description: "Generate an image from a text prompt. Models available: google/nano-banana (default), google/nano-banana-pro (up to 4K), openai/gpt-image-2, openai/dall-e-3, black-forest/flux-1.1-pro, xai/grok-imagine-image, xai/grok-imagine-image-pro, zai/cogview-4. Returns a local http://localhost:8402/images/<file>.png URL.",
     proxyPath: "/images/generations",
     method: "POST",
     params: [
@@ -86130,8 +86214,8 @@ var PARTNER_SERVICES = [
     name: "Image Edit / Inpainting",
     partner: "BlockRun",
     category: "Image & Video",
-    shortDescription: "Edit existing image (gpt-image-1)",
-    description: "Edit or re-style an existing image via openai/gpt-image-1. Supply `image` as a data URI, https URL, or local file path; optional `mask` for inpainting.",
+    shortDescription: "Edit existing image (gpt-image-2)",
+    description: "Edit or re-style an existing image via openai/gpt-image-2. Supply `image` as a data URI, https URL, or local file path; optional `mask` for inpainting.",
     proxyPath: "/images/image2image",
     method: "POST",
     params: [
@@ -86155,14 +86239,14 @@ var PARTNER_SERVICES = [
       }
     ],
     pricing: {
-      perUnit: "$0.02\u2013$0.04",
+      perUnit: "$0.06\u2013$0.12",
       unit: "image",
-      minimum: "$0.02",
-      maximum: "$0.04 (1536x1024)"
+      minimum: "$0.06",
+      maximum: "$0.12 (1536x1024)"
     },
     example: {
       input: { prompt: "make the sky sunset orange", image: "~/Pictures/beach.png" },
-      description: "Edit a local image with gpt-image-1"
+      description: "Edit a local image with gpt-image-2"
     }
   },
   {
@@ -87407,7 +87491,6 @@ function buildImageGenerationProvider() {
       "google/nano-banana",
       "google/nano-banana-2",
       "google/nano-banana-pro",
-      "openai/gpt-image-1",
       "openai/gpt-image-2",
       "openai/gpt-image-2.5-flare",
       "openai/gpt-image-2.5-sunburst",
@@ -87424,8 +87507,9 @@ function buildImageGenerationProvider() {
         supportsAspectRatio: false,
         supportsResolution: false
       },
-      // Only openai/gpt-image-1 supports edit server-side; OpenClaw's UI picks a
-      // compatible model at edit time via /v1/images/image2image.
+      // Edit is served for openai/gpt-image-2 (the default edit model), the
+      // GPT Image 2.5 / 2.6 Sunbursts and the Nano Banana models; OpenClaw's UI
+      // picks a compatible model at edit time via /v1/images/image2image.
       edit: { enabled: true },
       geometry: {
         sizes: [

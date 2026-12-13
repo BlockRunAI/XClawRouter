@@ -4,6 +4,22 @@ All notable changes to XClawRouter.
 
 ---
 
+## v0.12.197 — December 13, 2026
+
+Claude Haiku 5.5 and Kimi K3.1 Pro take over their predecessors' routing slots.
+Both are live on Base and Solana with tool calling and vision, so each moves in
+place into every slot the older model held.
+
+- **Kimi K3.1 Pro** (`moonshot/kimi-k3.1-pro`), Moonshot's new flagship, replaces `moonshot/kimi-k3` everywhere it was routed: it is now the primary for AUTO MEDIUM, PREMIUM SIMPLE and AGENTIC MEDIUM, and the Kimi fallback in AUTO SIMPLE, PREMIUM MEDIUM, PREMIUM COMPLEX, AGENTIC SIMPLE and AGENTIC COMPLEX. It costs $2/$10 per 1M (K3 was $3/$15), with 1M context, 64K output, vision, reasoning and tool calling. K3 has left the gateways' model listing.
+- **Claude Haiku 5.5** (`anthropic/claude-haiku-5.5`) replaces `anthropic/claude-haiku-4.5` in the PREMIUM SIMPLE, AGENTIC SIMPLE and AGENTIC MEDIUM fallback chains. It costs $0.10/$0.50 per 1M (the whole request is $0.50/$2.50 above 100K input; Haiku 4.5 is $1/$5), with 1M context, 128K output, vision, adaptive thinking and tool calling.
+- Both are in the model registry and on the `/model` picker. Eco never used either model and is unchanged.
+- **`kimi`, `moonshot` and `kimi-k2` now mean `moonshot/kimi-k3.1-pro`**, as the bare Kimi shorthands follow the current flagship. New pins: `kimi-k3.1-pro`, `kimi-k3.1`, `kimi-k3` (the previous flagship) and `anthropic/claude-haiku-5-5`.
+- **Haiku 4.5 and Kimi K3 still work when pinned.** Both stay in the registry and on the picker, and both gateways still serve them. The `haiku` shorthand still means Haiku 4.5, like `sonnet` and `opus`, which stay on the 4.x models.
+- Kimi K3.1 Pro Fast (`moonshot/kimi-k3.1-pro-fast`) is left out because the gateway does not advertise tool calling for it.
+- The README tier and model tables, the skill, `docs/features.md` and `docs/routing-profiles.md` now name the new models.
+
+---
+
 ## v0.12.196 — December 12, 2026
 
 GPT Image 1 is retired. Its provider shut it down on 2026-10-23, and the
